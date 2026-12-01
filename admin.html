@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>try{if(localStorage.getItem("pmo_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理后台 · PMO 工作手册</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.admin { max-width: 980px; margin: 0 auto; padding: 40px 32px 90px; }
+.admin h1 { font-family: var(--serif); font-size: 28px; color: var(--ink); margin-bottom: 4px; }
+.admin .sub { color: var(--ink-mute); font-size: 13.5px; margin-bottom: 28px; }
+.ad-card { background: var(--paper-card); border: 1px solid var(--border); border-radius: 12px; padding: 22px 26px; margin-bottom: 22px; box-shadow: var(--shadow); }
+.ad-card h2 { font-family: var(--serif); font-size: 19px; color: var(--accent-deep); margin-bottom: 14px; display:flex; align-items:center; gap:10px; }
+.ad-card h2 .tag { font-size: 11px; background: var(--accent-soft); color: var(--accent); border-radius: 100px; padding: 2px 10px; font-family: var(--sans); font-weight: 400; }
+.pub-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.pub-row input { flex: 1; min-width: 220px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 14px; }
+.btn { border: none; cursor: pointer; border-radius: 100px; padding: 9px 22px; font-size: 14px; letter-spacing: 1px; }
+.btn.primary { background: var(--gold); color: #fff; }
+.btn.primary:hover { background: #a9772f; }
+.btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--ink-soft); }
+.btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn.danger { background: transparent; border: 1px solid #e0b4a8; color: var(--red); }
+.btn.danger:hover { background: var(--red-soft); }
+.btn:disabled { opacity: .55; cursor: wait; }
+.pub-state { font-size: 13px; color: var(--ink-mute); margin-top: 10px; line-height: 1.8; }
+.pub-state .dirty { color: var(--red); font-weight: 600; }
+.pub-state .clean { color: var(--green); font-weight: 600; }
+.grp { margin-bottom: 6px; }
+.grp-label { font-size: 12.5px; letter-spacing: 2px; color: #9c6a24; margin: 16px 0 8px; font-family: var(--serif); }
+.ch-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px; margin-bottom: 7px; background: var(--paper); }
+.ch-row .num { font-family: var(--serif); color: var(--ink-mute); font-size: 12.5px; min-width: 52px; }
+.ch-row .ttl { flex: 1; font-size: 14.5px; color: var(--ink); }
+.ch-row .ops { display: flex; gap: 6px; }
+.ch-row .op { border: 1px solid var(--border); background: var(--paper-card); color: var(--ink-soft); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; font-size: 13px; line-height: 1; }
+.ch-row .op:hover { border-color: var(--accent); color: var(--accent); }
+.ch-row .op.del:hover { border-color: var(--red); color: var(--red); }
+.new-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.new-form input, .new-form select { padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 14px; }
+.new-form .full { grid-column: 1 / -1; }
+.img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-top: 14px; }
+.img-item { border: 1px solid var(--border); border-radius: 9px; overflow: hidden; background: var(--paper); }
+.img-item img { width: 100%; height: 90px; object-fit: cover; display: block; }
+.img-item .im-ops { display: flex; }
+.img-item .im-ops button { flex: 1; border: none; background: transparent; color: var(--ink-mute); font-size: 11.5px; padding: 5px 0; cursor: pointer; border-top: 1px solid var(--border); }
+.img-item .im-ops button:hover { color: var(--accent); }
+.drop { border: 2px dashed var(--border); border-radius: 10px; padding: 26px; text-align: center; color: var(--ink-mute); font-size: 13.5px; cursor: pointer; transition: border-color .2s; }
+.drop:hover, .drop.over { border-color: var(--gold); color: #9c6a24; }
+.ad-toast { position: fixed; left: 50%; bottom: 36px; transform: translateX(-50%); background: #1f2a36; color: #e7eef6; font-size: 13.5px; padding: 10px 22px; border-radius: 100px; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 99; max-width: 85vw; }
+.ad-toast.show { opacity: 1; }
+.ad-toast.err { background: #7a2f1d; }
+.topbar { display:flex; align-items:center; gap:14px; margin-bottom: 26px; }
+.topbar a { color: var(--accent); text-decoration: none; font-size: 13.5px; border-bottom: 1px dashed var(--accent); }
+</style>
+</head>
+<body data-page="admin">
+
+<div class="admin">
+  <h1>PMO 工作手册 · 管理后台</h1>
+  <div class="sub">增删改章节 · 管理图片 · 一键发布到 pmo.cogrow.top</div>
+  <div class="topbar">
+    <a href="index.html" target="_blank">打开阅读站 ↗</a>
+    <a href="print.html" target="_blank">全书版 ↗</a>
+    <a href="https://pmo.cogrow.top" target="_blank">线上站点 ↗</a>
+  </div>
+
+  <!-- 发布 -->
+  <div class="ad-card">
+    <h2>发布 <span class="tag">build → commit → push → Pages</span></h2>
+    <div class="pub-row">
+      <input id="pub-msg" placeholder="本次更新说明（可留空，自动生成）">
+      <button class="btn primary" id="pub-btn">发布到线上</button>
+      <button class="btn ghost" id="rebuild-btn">仅重建全书版</button>
+    </div>
+    <div class="pub-state" id="pub-state">检查中…</div>
+  </div>
+
+  <!-- 章节管理 -->
+  <div class="ad-card">
+    <h2>章节管理 <span class="tag">改标题点 ✎ · 排序 ↑↓ · 正文去章节页编辑</span></h2>
+    <div id="ch-list">加载中…</div>
+    <div class="grp-label">新增章节</div>
+    <div class="new-form">
+      <input id="nc-title" placeholder="章节标题（必填）">
+      <select id="nc-part"></select>
+      <input id="nc-intro" class="full" placeholder="一句话简介 / 导语（可选）">
+      <div class="full" style="text-align:right">
+        <button class="btn primary" id="nc-btn">创建章节</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图片库 -->
+  <div class="ad-card">
+    <h2>图片库 <span class="tag">上传后复制地址，在正文编辑时插入</span></h2>
+    <div class="drop" id="drop">点击或拖拽图片到这里上传（png / jpg / gif / webp / svg）</div>
+    <input type="file" id="file-input" accept="image/*" multiple hidden>
+    <div class="img-grid" id="img-grid"></div>
+  </div>
+</div>
+
+<div class="ad-toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+function toast(msg, ok) {
+  const t = $("#toast");
+  t.textContent = msg; t.classList.toggle("err", ok === false); t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3200);
+}
+async function api(url, body, raw) {
+  const opt = body !== undefined
+    ? { method: "POST", headers: raw ? {} : { "Content-Type": "application/json" }, body: raw ? body : JSON.stringify(body) }
+    : {};
+  const r = await fetch(url, opt);
+  return r.json();
+}
+
+/* ---------- 发布 ---------- */
+async function refreshPubState() {
+  const s = await api("/api/publish-status");
+  const el = $("#pub-state");
+  el.innerHTML = (s.dirty
+    ? '<span class="dirty">● 有 ' + s.changes.length + ' 处本地变更未发布</span><br>' + s.changes.slice(0,8).map(c=>"&nbsp;&nbsp;"+c).join("<br>") + (s.changes.length>8?"<br>&nbsp;&nbsp;…":"")
+    : '<span class="clean">✓ 线上与本地一致</span>')
+    + '<br>最近发布：' + (s.last || "—");
+}
+$("#pub-btn").addEventListener("click", async () => {
+  const btn = $("#pub-btn"); btn.disabled = true; btn.textContent = "发布中…";
+  try {
+    const r = await api("/api/publish", { message: $("#pub-msg").value.trim() });
+    toast(r.ok ? (r.note || "已发布") : "发布失败[" + r.step + "]：" + r.error, r.ok);
+    if (r.ok) $("#pub-msg").value = "";
+  } catch (e) { toast("发布失败：" + e.message, false); }
+  btn.disabled = false; btn.textContent = "发布到线上";
+  refreshPubState();
+});
+$("#rebuild-btn").addEventListener("click", async () => {
+  const r = await api("/api/rebuild", {});
+  toast(r.ok ? "全书版已重建 ✓" : "重建失败：" + (r.log||""), r.ok);
+  refreshPubState();
+});
+
+/* ---------- 章节管理 ---------- */
+let GROUPS = [];
+async function loadChapters() {
+  const d = await api("/api/chapters");
+  GROUPS = d.groups;
+  const list = $("#ch-list");
+  list.innerHTML = GROUPS.map(g =>
+    '<div class="grp"><div class="grp-label">' + g.part + '</div>' +
+    g.items.map(it =>
+      '<div class="ch-row" data-id="' + it.id + '">' +
+      '<span class="num">' + it.num + '</span>' +
+      '<span class="ttl">' + it.title + '</span>' +
+      '<span class="ops">' +
+      '<button class="op" data-act="edit" title="打开编辑正文">✎</button>' +
+      '<button class="op" data-act="rename" title="改标题/简介">✏︎</button>' +
+      '<button class="op" data-act="up" title="上移">↑</button>' +
+      '<button class="op" data-act="down" title="下移">↓</button>' +
+      '<button class="op del" data-act="del" title="删除">✕</button>' +
+      '</span></div>'
+    ).join("") + '</div>'
+  ).join("");
+  const sel = $("#nc-part");
+  sel.innerHTML = GROUPS.map(g => '<option value="' + g.part + '">' + g.part + '</option>').join("");
+  sel.value = GROUPS[GROUPS.length - 1].part;
+}
+$("#ch-list").addEventListener("click", async e => {
+  const btn = e.target.closest(".op"); if (!btn) return;
+  const id = e.target.closest(".ch-row").dataset.id;
+  const act = btn.dataset.act;
+  if (act === "edit") { window.open(id + ".html", "_blank"); return; }
+  if (act === "rename") {
+    const g = GROUPS.flatMap(x => x.items).find(i => i.id === id);
+    const title = prompt("章节标题：", g.title); if (title === null) return;
+    const desc = prompt("一句话简介：", g.desc || ""); if (desc === null) return;
+    const r = await api("/api/chapter/update", { id, title: title.trim(), desc: desc.trim() });
+    toast(r.ok ? "已更新" : "失败：" + r.error, r.ok); loadChapters(); return;
+  }
+  if (act === "up" || act === "down") {
+    await api("/api/chapter/move", { id, dir: act === "up" ? -1 : 1 });
+    loadChapters(); return;
+  }
+  if (act === "del") {
+    if (!confirm("确认删除该章节？文件会移入 .backups/ 可恢复，但导航会立即移除。")) return;
+    const r = await api("/api/chapter/delete", { id });
+    toast(r.ok ? "已删除（" + r.note + "）" : "失败：" + r.error, r.ok);
+    loadChapters(); refreshPubState(); return;
+  }
+});
+$("#nc-btn").addEventListener("click", async () => {
+  const title = $("#nc-title").value.trim();
+  if (!title) return toast("请填写章节标题", false);
+  const r = await api("/api/chapter/create", { title, intro: $("#nc-intro").value.trim(), part: $("#nc-part").value });
+  if (r.ok) { toast("已创建，正在打开编辑…"); $("#nc-title").value = ""; $("#nc-intro").value = ""; loadChapters(); refreshPubState(); setTimeout(()=>window.open(r.id + ".html", "_blank"), 400); }
+  else toast("创建失败：" + r.error, false);
+});
+
+/* ---------- 图片库 ---------- */
+async function loadImages() {
+  const d = await api("/api/images");
+  $("#img-grid").innerHTML = d.images.map(u =>
+    '<div class="img-item"><img src="' + u + '" loading="lazy">' +
+    '<div class="im-ops">' +
+    '<button data-copy="' + u + '">复制地址</button>' +
+    '<button data-copyimg="' + u + '">复制&lt;img&gt;</button>' +
+    '</div></div>'
+  ).join("") || '<div style="color:var(--ink-mute);font-size:13px">暂无图片</div>';
+}
+$("#img-grid").addEventListener("click", e => {
+  const c = e.target.dataset.copy, ci = e.target.dataset.copyimg;
+  if (c) { navigator.clipboard.writeText(c); toast("已复制：" + c); }
+  if (ci) { navigator.clipboard.writeText('<img src="' + ci + '" alt="" style="max-width:100%;border-radius:8px;">'); toast("已复制 <img> 标签，粘贴进正文即可"); }
+});
+async function uploadFiles(files) {
+  for (const f of files) {
+    const r = await fetch("/api/upload?name=" + encodeURIComponent(f.name), { method: "POST", body: f });
+    const j = await r.json();
+    toast(j.ok ? "已上传：" + j.url : "上传失败：" + j.error, j.ok);
+  }
+  loadImages(); refreshPubState();
+}
+$("#drop").addEventListener("click", () => $("#file-input").click());
+$("#file-input").addEventListener("change", e => uploadFiles(e.target.files));
+$("#drop").addEventListener("dragover", e => { e.preventDefault(); $("#drop").classList.add("over"); });
+$("#drop").addEventListener("dragleave", () => $("#drop").classList.remove("over"));
+$("#drop").addEventListener("drop", e => { e.preventDefault(); $("#drop").classList.remove("over"); uploadFiles(e.dataTransfer.files); });
+
+loadChapters(); loadImages(); refreshPubState();
+setInterval(refreshPubState, 20000);
+</script>
+</body>
+</html>
