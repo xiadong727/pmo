@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>try{if(localStorage.getItem("pmo_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 13 章 PMO 通用工具箱与模板库 · PMO 工作手册</title>
+<meta name="description" content="这一章是全书的“附录”，也是一本可以随时翻查的速查册：方法论一页看懂、六个核心模板照抄即用、工具选型不踩坑，最后送上一份 PMO 的能力地图和成长书单。建议收藏。">
+<meta name="author" content="天迟同学">
+<meta property="og:type" content="article">
+<meta property="og:title" content="第 13 章 PMO 通用工具箱与模板库 · PMO 工作手册">
+<meta property="og:description" content="这一章是全书的“附录”，也是一本可以随时翻查的速查册：方法论一页看懂、六个核心模板照抄即用、工具选型不踩坑，最后送上一份 PMO 的能力地图和成长书单。建议收藏。">
+<meta property="og:site_name" content="PMO 工作手册">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="ch12">
+<button class="menu-toggle" id="menu-toggle">☰</button>
+<div class="sidebar-mask" id="sidebar-mask"></div>
+
+<div class="layout">
+<aside class="sidebar" id="site-nav"></aside>
+<main class="main">
+<div class="content">
+
+<header class="chapter-head">
+  <div class="chapter-no">CHAPTER 13 · 锦囊篇</div>
+  <h1>PMO 通用工具箱与模板库</h1>
+  <p class="chapter-intro">这一章是全书的“附录”，也是一本可以随时翻查的速查册：方法论一页看懂、六个核心模板照抄即用、工具选型不踩坑，最后送上一份 PMO 的能力地图和成长书单。建议收藏。</p>
+</header>
+
+<h2><span class="sec-num">13.1</span>方法论速查：十个高频工具一页看懂</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>方法论</th><th>一句话解释</th><th>什么时候用</th><th>注意</th></tr>
+  <tr><td><strong>WBS 工作分解</strong></td><td>把大任务逐层拆到可估算、可跟踪的小块</td><td>排期前的估算阶段</td><td>拆到 2-5 人日粒度；用 100% 法则查漏</td></tr>
+  <tr><td><strong>RACI 矩阵</strong></td><td>给每件事标注谁负责/拍板/咨询/知会</td><td>启动会定分工、跨部门项目</td><td>每件事只有一个 A（拍板人）</td></tr>
+  <tr><td><strong>SMART 目标</strong></td><td>具体、可衡量、可达成、相关、有时限</td><td>写项目目标和成功标准</td><td>警惕写出“提升体验”这类不可衡量的目标</td></tr>
+  <tr><td><strong>5 Whys</strong></td><td>连问五个为什么，追到系统根因</td><td>复盘、事故分析</td><td>问到流程/机制层就停，别停留在“某人粗心”</td></tr>
+  <tr><td><strong>三点估算</strong></td><td>取乐观/最可能/悲观的加权平均</td><td>不确定性高的任务排期</td><td>真正的价值是逼出“最悲观情况”的讨论</td></tr>
+  <tr><td><strong>风险矩阵</strong></td><td>用概率×影响给风险排优先级</td><td>风险管理评估阶段</td><td>双高风险先处理；每项要有 Owner</td></tr>
+  <tr><td><strong>MoSCoW</strong></td><td>需求分必须有/应该有/可以有/不会有</td><td>范围优先级取舍</td><td>“必须有”要克制，否则等于没分类</td></tr>
+  <tr><td><strong>WSJF</strong></td><td>优先级 = 延迟成本 ÷ 工作量</td><td>敏捷下的需求排序</td><td>价值高活儿小的先做，但别忽视战略项</td></tr>
+  <tr><td><strong>PDCA 循环</strong></td><td>计划-执行-检查-改进的循环</td><td>流程优化、持续改进</td><td>关键在 C 和 A，多数人只做 P 和 D</td></tr>
+  <tr><td><strong>燃尽图</strong></td><td>剩余工作量随时间下降的曲线</td><td>迭代内看节奏健康</td><td>曲线迟迟不降就是预警，别等结束才看</td></tr>
+</table>
+</div>
+<div class="callout tip">
+  <div class="callout-title">怎么用这张表</div>
+  <p>不要贪多。一个成熟 PMO 常用的也就 4-5 个：WBS、RACI、风险矩阵、5 Whys、MoSCoW 足以应付 90% 的场景。工具是思维的脚手架，用熟了就该忘掉工具本身，直接调用背后的思维方式。</p>
+</div>
+
+<h2><span class="sec-num">13.2</span>六大核心模板：照抄即用</h2>
+
+<div class="callout tool">
+  <div class="callout-title">模板 ① 项目章程（Project Charter）</div>
+  <ul>
+    <li><strong>项目名称 / 编号</strong></li>
+    <li><strong>背景与目标：</strong>为什么做 + SMART 目标（含量化指标与时限）</li>
+    <li><strong>范围：</strong>In Scope（做什么）/ Out of Scope（不做什么）</li>
+    <li><strong>关键里程碑：</strong>3-6 个带日期的节点</li>
+    <li><strong>角色分工：</strong>发起人 / 项目经理 / 核心成员及 RACI</li>
+    <li><strong>资源预算：</strong>各团队人日 + 费用</li>
+    <li><strong>主要风险：</strong>立项时已知风险及应对思路</li>
+    <li><strong>成功标准：</strong>结项时拿什么验收</li>
+  </ul>
+  <p>一页纸足矣。详见第 3 章。</p>
+  <div class="example">
+    <div class="example-label">填写范例</div>
+    <div class="example-body">
+      <div class="ex-proj">示例项目：会员成长体系 2.0（编号 MEM-2026-03）</div>
+      <p><strong>背景与目标：</strong>现有会员仅按消费额分级，复购率低于竞品 8 个百分点。目标：Q3 末上线基于“消费+互动”双维度的成长体系，上线后 90 天内复购率提升 5pp、月活跃会员占比从 32% 提到 40%。</p>
+      <p><strong>范围：</strong>做——成长值规则引擎、等级权益配置、会员中心改版；<strong>不做</strong>——积分商城（二期）、跨品牌联合会员（独立立项）。</p>
+      <p><strong>里程碑：</strong>5/30 方案评审通过 · 6/27 开发完成提测 · 7/18 全量上线。</p>
+      <p><strong>角色：</strong>发起人王总（业务 VP）；PM 李雷；RACI——规则引擎张三负责、权益设计赵敏拍板、数据埋点钱多多咨询、客服团队知会。</p>
+      <p><strong>资源：</strong>后端 2 人 ×8 周、前端 1.5 人 ×6 周、设计 1 人 ×3 周，合计约 46 人日。</p>
+      <p><strong>主要风险：</strong>历史会员数据清洗量大 → 提前两周启动数据摸底；权益成本超预算 → 财务 6/1 前确认封顶规则。</p>
+      <p><strong>成功标准：</strong>7/18 全量上线无 P1 故障；上线 90 天复购率 ≥ 37%。</p>
+    </div>
+  </div>
+</div>
+
+<div class="callout tool">
+  <div class="callout-title">模板 ② 项目周报（一页纸版）</div>
+  <ul>
+    <li><strong>项目状态：</strong>🟢/🟡/🔴 + 一句话总体判断</li>
+    <li><strong>本周完成：</strong>列出具体交付物（不要写“推进中”）</li>
+    <li><strong>下周计划：</strong>3 条以内关键动作</li>
+    <li><strong>需要协调/决策：</strong>卡点 + 需要谁做什么（最重要的一栏）</li>
+    <li><strong>风险变化：</strong>新增、升级、关闭的高风险项</li>
+  </ul>
+  <p>给团队的版本可加细节，给管理层的版本提炼成结论 + 决策项。</p>
+  <div class="example">
+    <div class="example-label">填写范例</div>
+    <div class="example-body">
+      <p><strong>项目状态：</strong>🟡 整体可控，但接口联调存在 3 天偏差风险。</p>
+      <p><strong>本周完成：</strong>成长值规则引擎核心逻辑开发完成并通过单元测试；会员中心改版高保真稿评审通过。</p>
+      <p><strong>下周计划：</strong>① 交易中台接口联调；② 权益配置后台联调；③ 埋点方案定稿。</p>
+      <p><strong>需要协调/决策：</strong>交易中台的订单查询接口 V2 承诺 6/10 交付，目前进度落后，请中台负责人本周内确认能否按期——若不能，需决定是否先用手工数据跑通流程。</p>
+      <p><strong>风险变化：</strong>新增“历史会员等级映射口径未确认”（中）；关闭“设计稿延期”（已交付）。</p>
+    </div>
+  </div>
+</div>
+
+<div class="callout tool">
+  <div class="callout-title">模板 ③ 风险登记册（Risk Register）</div>
+  <ul>
+    <li><strong>编号 / 提出日期 / 提出人</strong></li>
+    <li><strong>风险描述：</strong>由于…可能导致…造成…影响</li>
+    <li><strong>概率 / 影响 / 等级：</strong>高·中·低</li>
+    <li><strong>应对策略：</strong>规避 / 减轻 / 转移 / 接受 + 具体动作</li>
+    <li><strong>负责人 / 目标完成时间</strong></li>
+    <li><strong>状态：</strong>观察中 / 处理中 / 已关闭 / 已转为问题</li>
+  </ul>
+  <p>十来个字段足够，生命力在每周更新。详见第 5 章。</p>
+  <div class="example">
+    <div class="example-label">填写范例</div>
+    <div class="example-body">
+      <div class="ex-proj">示例：会员成长体系 2.0 · 风险登记册（每周五更新）</div>
+      <div class="table-wrap" style="margin:8px 0 0;">
+      <table>
+        <tr><th>编号</th><th>风险描述</th><th>概率/影响</th><th>应对策略与动作</th><th>负责人 / 时限</th><th>状态</th></tr>
+        <tr><td>R-07</td><td>由于历史会员数据口径不一，可能导致等级映射错误，造成用户投诉</td><td>中/高</td><td>减轻：提前两周做数据摸底，建立映射校验脚本</td><td>张三 / 6月5日</td><td>处理中</td></tr>
+        <tr><td>R-09</td><td>由于交易中台接口 V2 进度落后，可能导致联调阻塞、上线延期</td><td>高/高</td><td>减轻：6/3 前确认交付日期，备选手工数据兜底方案</td><td>李雷 / 6月10日</td><td>处理中</td></tr>
+        <tr><td>R-02</td><td>由于权益成本可能超出预算，可能导致财务驳回上线</td><td>低/中</td><td>转移：财务 6/1 前确认封顶规则</td><td>赵敏 / 6月1日</td><td>已关闭</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="callout tool">
+  <div class="callout-title">模板 ④ 会议纪要（极简版）</div>
+  <ul>
+    <li><strong>会议 / 时间 / 参会人</strong></li>
+    <li><strong>决议：</strong>逐条列出（纪要的灵魂）</li>
+    <li><strong>行动项：</strong>做什么 + 谁负责 + 何时完成（三要素缺一不可）</li>
+    <li><strong>待议：</strong>本次未决、下次处理的事项</li>
+  </ul>
+  <p>2 小时内发出；下次会议第一项议程就是过上次的行动项。详见第 6 章。</p>
+  <div class="example">
+    <div class="example-label">填写范例</div>
+    <div class="example-body">
+      <p class="ex-proj" style="font-size:12px;color:#8a90a0;">会员成长体系 2.0 · 接口联调协调会 · 6月3日 14:00 · 李雷、张三、交易中台王工、测试陈晨</p>
+      <p><strong>决议：</strong></p>
+      <ul>
+        <li>订单查询接口 V2 交付日期定于 6月10日，较原计划推迟 3 天。</li>
+        <li>为不阻塞进度，本周先用脱敏手工数据跑通流程，全量联调等接口就绪后进行。</li>
+        <li>等级映射口径以 5月版会员数据字典为准，后续变更需双方书面确认。</li>
+      </ul>
+      <p><strong>行动项：</strong></p>
+      <ul>
+        <li>王工：6/6 前提供接口字段文档终版。</li>
+        <li>张三：6/5 前完成手工数据脱敏脚本。</li>
+        <li>李雷：6/4 前将本次决议同步至项目群并更新里程碑。</li>
+      </ul>
+      <p><strong>待议：</strong>积分的冷启动发放规则（二期议题，下周单独讨论）。</p>
+    </div>
+  </div>
+</div>
+
+<div class="callout tool">
+  <div class="callout-title">模板 ⑤ 复盘报告</div>
+  <ul>
+    <li><strong>基本信息：</strong>目标 / 周期 / 投入 / 核心成员</li>
+    <li><strong>结果对比：</strong>目标 vs 实际（进度/范围/质量/业务指标）</li>
+    <li><strong>关键事件时间线：</strong>客观记述，不带评价</li>
+    <li><strong>Keep（做得好）：</strong>3-5 条 + 原因</li>
+    <li><strong>Problem（待改进）：</strong>3-5 条 + 5 Whys 根因</li>
+    <li><strong>Try（行动项）：</strong>改进动作 + 负责人 + 期限 + 验证方式</li>
+    <li><strong>可复用资产：</strong>沉淀的模板/代码/文档链接</li>
+  </ul>
+  <p>行动项宁少勿多，3 条做到位胜过 15 条没人管。详见第 8 章。</p>
+  <div class="example">
+    <div class="example-label">填写范例</div>
+    <div class="example-body">
+      <div class="ex-proj">示例：会员成长体系 2.0 复盘报告</div>
+      <p><strong>基本信息：</strong>目标见章程；周期 5/6–7/18；投入约 52 人日；核心成员 8 人。</p>
+      <p><strong>结果对比：</strong>进度——延期 6 天上线（主因交易中台接口推迟）；范围——未蔓延，二期功能守住；质量——上线两周 1 个 P2 故障；业务——上线 60 天复购率 +3.8pp（低于 5pp 目标）。</p>
+      <p><strong>Keep：</strong>① 数据摸底提前两周启动，挡掉了大批脏数据；② 每周双维度（消费+互动）规则评审，业务全程参与，范围没有失控。</p>
+      <p><strong>Problem：</strong>① 复购率未达标——5 Whys：权益力度不够 → 预算封顶过低 → 财务介入太晚 → 立项时没拉财务参与 → 根因：关键干系人（财务）未在立项阶段纳入。② 延期 6 天——根因：外部接口依赖只有口头承诺，无书面确认与提前核验机制。</p>
+      <p><strong>Try：</strong>① 立项模板增加"关键干系人清单"必填项（含财务/法务），李雷负责，7/30 前修订；② 外部依赖一律进依赖地图并要求书面承诺，李雷负责，下个项目生效 → 验证：下一个项目依赖延期数为 0。</p>
+      <p><strong>可复用资产：</strong>会员数据字典 v5、成长值规则引擎设计文档、数据摸底脚本。</p>
+    </div>
+  </div>
+</div>
+
+<div class="callout tool">
+  <div class="callout-title">模板 ⑥ 项目健康度看板</div>
+  <ul>
+    <li><strong>五维评分：</strong>进度 / 范围 / 质量 / 风险 / 团队，各 1-5 分</li>
+    <li><strong>总分与状态：</strong>20+ 绿 / 15-20 黄 / 15 以下红</li>
+    <li><strong>雷达图：</strong>一眼看出烂在哪一块</li>
+    <li><strong>钉住 1-2 个最低分维度</strong>，写清原因和补救动作</li>
+  </ul>
+  <p>时点快照 + 趋势最重要；用于发现和帮助团队，不用于排名考核。详见第 11 章。</p>
+  <div class="example">
+    <div class="example-label">填写范例</div>
+    <div class="example-body">
+      <div class="ex-proj">示例：会员成长体系 2.0 · 6月底健康度快照</div>
+      <div class="table-wrap" style="margin:8px 0;">
+      <table>
+        <tr><th>维度</th><th>评分</th><th>依据</th></tr>
+        <tr><td>进度</td><td>3 / 5</td><td>联调预计偏差 3 天，已附恢复计划</td></tr>
+        <tr><td>范围</td><td>4 / 5</td><td>本月仅 1 次小变更，未蔓延</td></tr>
+        <tr><td>质量</td><td>4 / 5</td><td>单元测试覆盖率 72%，暂无逃逸缺陷</td></tr>
+        <tr><td>风险</td><td>2 / 5</td><td>仍有 2 个高等级风险未关闭（接口依赖、数据映射）</td></tr>
+        <tr><td>团队</td><td>4 / 5</td><td>投入稳定，暂无加班过载</td></tr>
+      </table>
+      </div>
+      <p><strong>总分 17/25 → 黄灯。</strong>最低分维度是风险（2 分）：接口依赖 R-09 尚未拿到书面承诺，是本月最需要跟进的一块——建议本周专项跟进，拿到中台的确认日期。</p>
+    </div>
+  </div>
+</div>
+
+<h2><span class="sec-num">13.3</span>工具选型：别为工具改流程</h2>
+<p>工具是流程的载体，不是流程本身。选型的第一原则：<strong>先想清楚流程要什么，再找能承载它的工具。</strong>反过来——因为某个工具很酷就改流程——是本末倒置，最后往往是工具换了三套，流程还是一团乱。</p>
+<div class="table-wrap">
+<table>
+  <tr><th>工具类型</th><th>代表产品</th><th>适合场景</th><th>选型建议</th></tr>
+  <tr><td>项目管理套件</td><td>Jira、飞书项目、Teambition</td><td>需求-任务-缺陷全流程，团队&gt;10 人</td><td>看工作流能否匹配自己的流程；别被复杂配置绑架</td></tr>
+  <tr><td>看板 / 敏捷板</td><td>Trello、飞书多维表格、语雀看板</td><td>轻量协作、小团队、迭代跟踪</td><td>简单即优势，但注意久了会散，要配看板纪律</td></tr>
+  <tr><td>甘特 / 排期</td><td>Project、飞书项目甘特、Smartsheet</td><td>里程碑驱动、依赖复杂的项目</td><td>维护成本高，排到里程碑级即可</td></tr>
+  <tr><td>文档协作</td><td>飞书文档、语雀、Notion、Confluence</td><td>章程、纪要、知识库、复盘沉淀</td><td>一个项目一个入口；定期归档，别让文档烂尾</td></tr>
+  <tr><td>度量 / 报表</td><td>飞书多维表格、Metabase、自建 BI</td><td>健康度看板、度量指标</td><td>先从工具自动取数，别手工填表凑数据</td></tr>
+</table>
+</div>
+<div class="callout warn">
+  <div class="callout-title">选型三条铁律</div>
+  <ul>
+    <li><strong>团队用得起来，胜过功能齐全。</strong>一个全团队天天用的简单工具，强过一个只有 PMO 会用的强大系统。</li>
+    <li><strong>数据要能自动流转。</strong>需求→任务→缺陷最好在一个体系里，断成几截就等着人工同步到崩溃。</li>
+    <li><strong>别做工具收藏家。</strong>每多一个工具，就多一个信息孤岛。能合并的合并，能砍的砍。</li>
+  </ul>
+</div>
+
+<h2><span class="sec-num">13.4</span>PMO 的能力地图与成长书单</h2>
+<p>PMO 这行没有标准资格证，能力却是实打实的。把能力拆成两块来看：</p>
+<div class="table-wrap">
+<table>
+  <tr><th>类别</th><th>能力项</th><th>怎么练</th></tr>
+  <tr><td rowspan="4"><strong>硬技能</strong></td><td>项目管理方法论（WBS/排期/风险/度量）</td><td>在真实项目里用，用完复盘；读经典（见书单）</td></tr>
+  <tr><td>流程设计能力</td><td>每建一个流程，跟踪它的落地率和副作用，迭代</td></tr>
+  <tr><td>数据分析与报表</td><td>从手算 3 个指标开始，逐步搭自己的度量口</td></tr>
+  <tr><td>行业与业务理解</td><td>多和业务、研发泡在一起，懂一点技术常识</td></tr>
+  <tr><td rowspan="4"><strong>软技能</strong></td><td>沟通与向上管理</td><td>练“结论先行 + 给选项”；每份汇报找人给反馈</td></tr>
+  <tr><td>协调与谈判</td><td>在真实的资源冲突中练；事后复盘哪句有效哪句踩雷</td></tr>
+  <tr><td>组织政治敏感度</td><td>观察关键决策怎么发生，理解各方利益</td></tr>
+  <tr><td>抗压与同理心</td><td>危机时稳得住，平时听得进团队的抱怨</td></tr>
+</table>
+</div>
+<div class="callout tip">
+  <div class="callout-title">成长书单（精选）</div>
+  <ul>
+    <li>《PMBOK 指南》——项目管理的“字典”，当工具书查，别通读。</li>
+    <li>《人月神话》——软件工程的经典，理解“加人不一定加速”。</li>
+    <li>《凤凰项目》——用小说讲 DevOps 与交付流程，好读又能共鸣。</li>
+    <li>《高产出管理》——虽然不是专讲 PM，但对理解团队和向上管理极有帮助。</li>
+    <li>《关键对话》——练跨团队僵局和高风险沟通的话术。</li>
+    <li>《非暴力沟通》——复盘、事故处理时避免激化冲突的底层心法。</li>
+  </ul>
+  <p>书单不是任务清单。挑一本对当前困惑最有用的，读完立刻在项目里用一次，比读十本都管用。</p>
+</div>
+
+<h2><span class="sec-num">13.5</span>新手常见问题</h2>
+<div class="qa">
+  <div class="q">我们公司用什么工具最好？Jira 还是飞书项目？</div>
+  <div class="a">先别问哪个好，先问“我们要解决什么问题”。如果核心痛点是需求到上线的全流程追踪，选集成度高的套件（Jira/飞书项目）；如果是团队小、要轻快协作，看板工具更合适。真正决定成败的不是工具品牌，而是有没有统一的流程和纪律。同一套流程，换什么工具都能跑；没有流程，用最强的工具也是一盘散沙。</div>
+  <div class="q">模板这么多，我该先上哪几个？</div>
+  <div class="a">先上三个“最救命”的：一页纸章程（管入口）、一页纸周报（管透明）、复盘模板（管沉淀）。这三个覆盖了 PMO 80% 的核心价值，且都轻量、好推。跑顺了再按需加风险登记、健康度看板。别一次上六个模板，团队会集体抵触。</div>
+  <div class="q">PMO 需要考 PMP 之类的证书吗？</div>
+  <div class="a">证书对敲门和规范术语有帮助，对实际做事帮助有限。PMO 真正的能力来自理解业务、把方法论用活、以及在组织里建立信任。证书可以考，但别把它当护身符——面试时对方更看重“你解决过什么真实问题”。建议是先在实践中形成方法，再用证书系统化你的知识体系。</div>
+</div>
+
+<div class="actions">
+  <div class="actions-title">本章行动清单</div>
+  <ul>
+    <li>从六个模板里挑三个'最救命'的先上：章程、周报、复盘。</li>
+    <li>对照工具选型三铁律，审视你们现在的工具：有没有为工具改流程？</li>
+    <li>从书单挑一本对当前困惑最有用的，读完立刻在项目里用一次。</li>
+  </ul>
+</div>
+
+<div class="chapter-summary">
+  <h2>全书回顾 · 本章要点</h2>
+  <ul>
+    <li>十个方法论记不住没关系，WBS、RACI、风险矩阵、5 Whys、MoSCoW 五个够用 90% 的场景。</li>
+    <li>六个核心模板：章程、周报、风险登记、会议纪要、复盘报告、健康度看板——先上前三个。</li>
+    <li>工具选型铁律：团队用得起来胜过功能齐全；数据要能自动流转；别做工具收藏家。</li>
+    <li>PMO 能力 = 硬技能（方法论/流程/数据/业务）+ 软技能（沟通/协调/政治敏感/抗压），软技能往往决定上限。</li>
+    <li>书单挑一本立即用：读了用在真实项目上，才算真的读了。</li>
+  </ul>
+</div>
+
+<nav class="pager" id="pager"></nav>
+</div>
+<footer class="site-footer">PMO 工作手册 · 用通俗的语言，讲专业的项目管理</footer>
+</main>
+</div>
+
+<script src="assets/chapters.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/edit.js"></script>
+</body>
+</html>

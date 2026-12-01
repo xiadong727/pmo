@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>try{if(localStorage.getItem("pmo_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 1 章 认识 PMO：它到底是什么 · PMO 工作手册</title>
+<meta name="description" content="很多人对 PMO 的印象是“开会的”“催进度的”“发周报的”。这一章我们把话说透：PMO 到底是干什么的，为什么公司需要它，它和项目经理有什么区别，以及它凭什么创造价值。">
+<meta name="author" content="天迟同学">
+<meta property="og:type" content="article">
+<meta property="og:title" content="第 1 章 认识 PMO：它到底是什么 · PMO 工作手册">
+<meta property="og:description" content="很多人对 PMO 的印象是“开会的”“催进度的”“发周报的”。这一章我们把话说透：PMO 到底是干什么的，为什么公司需要它，它和项目经理有什么区别，以及它凭什么创造价值。">
+<meta property="og:site_name" content="PMO 工作手册">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="ch01">
+<button class="menu-toggle" id="menu-toggle">☰</button>
+<div class="sidebar-mask" id="sidebar-mask"></div>
+
+<div class="layout">
+<aside class="sidebar" id="site-nav"></aside>
+<main class="main">
+<div class="content">
+
+<header class="chapter-head">
+  <div class="chapter-no">CHAPTER 01 · 认知篇</div>
+  <h1>认识 PMO：它到底是什么</h1>
+  <p class="chapter-intro">很多人对 PMO 的印象是“开会的”“催进度的”“发周报的”。这一章我们把话说透：PMO 到底是干什么的，为什么公司需要它，它和项目经理有什么区别，以及它凭什么创造价值。</p>
+</header>
+
+<h2><span class="sec-num">1.1</span>一个比喻：公司里的“交通指挥系统”</h2>
+<p>想象一座快速发展的城市：车越来越多（项目越来越多），路口越来越复杂（团队之间依赖越来越深），每个司机都觉得自己的事最急（每个业务都说自己优先级最高）。如果没有红绿灯和交通规则，结果不是谁跑得快，而是全城大堵车。</p>
+<p><strong>PMO（Project Management Office，项目管理办公室）就是这套交通指挥系统。</strong>它不开车（不直接写代码、做设计），但它决定了整座城市的通行效率：哪条路先放行、哪个路口要修红绿灯、哪里发生了事故要立刻疏导。</p>
+<div class="quote">PMO 的价值不在于“做了多少事”，而在于“让多少事得以更顺利地发生”。</div>
+<p>正式一点的定义是：PMO 是企业中<strong>负责项目管理标准化、资源统筹、过程管控和组织级经验沉淀</strong>的职能部门或团队。它站在单个项目之上，看的是“一群项目”和“整个组织”的交付效率。</p>
+<div class="principle"><span class="principle-label">原理注</span>为什么 PMO 的价值总像“虚”的？因为它卖的是<strong>“没发生的事”</strong>——挡掉的延期、避免的冲突、省下的等待。而这些恰恰不会被看见。理解这一点，你才会明白：PMO 不但要做事，还要学会把“防住的事”变成看得见的证据（后文第 11 章会讲怎么用数据证明）。</div>
+
+<h2><span class="sec-num">1.2</span>PMO 从哪里来：为什么公司到了某个阶段就需要它</h2>
+<p>小公司往往没有 PMO，也不需要。十几个人围在一起，喊一嗓子就能对齐。但当组织长大，三类问题会准时出现：</p>
+<ul>
+  <li><strong>信息断层：</strong>老板不知道项目真实进展，团队不知道公司真实优先级，中间全靠层层转述，越传越失真。</li>
+  <li><strong>资源打架：</strong>同一个后端团队被五个业务方抢，谁嗓门大谁先得，真正重要的事反而排不上。</li>
+  <li><strong>重复踩坑：</strong>A 团队去年踩过的坑，B 团队今年原样再踩一遍，组织没有记忆。</li>
+</ul>
+<p>这三类问题的共同点是：<strong>它们都不属于任何一个项目，而属于“项目与项目之间”“项目与组织之间”的缝隙。</strong>PMO 就是为了填补这些缝隙而生的。</p>
+
+<div class="callout case">
+  <div class="callout-title">真实案例：从“救火队”到 PMO</div>
+  <p class="case-line"><span class="cp cp-bg">背景</span>某电商公司在业务高速增长期，同时推进 40 多个项目。大促前两周，技术 VP 发现三个核心项目互相依赖却互不知情：A 项目要改订单接口，B 项目依赖旧接口做营销玩法，C 项目的压测计划里根本没算上这两个变更。</p>
+  <p class="case-line"><span class="cp cp-d">决策</span>没有时间争论流程，VP 直接拍板：先靠连续熬夜救火保住大促，事后必须复盘根因。复盘时大家发现——每个项目经理都尽职尽责，但<strong>没有人站在全局看依赖</strong>。于是三个月后成立 PMO，第一项任务就是建“跨项目依赖地图”和统一的变更通告机制。</p>
+  <p class="case-line"><span class="cp cp-r">结果</span>第二年大促，同类事故为零。</p>
+  <p class="case-line"><span class="cp cp-l">启示</span>问题不在某个项目，而在项目与项目之间的缝隙：<strong>没有全局视角，再尽责的项目经理也救不了系统性风险。</strong>这正是 PMO 存在的理由。</p>
+</div>
+
+<h2><span class="sec-num">1.3</span>PMO 的三种类型：你家的 PMO 是哪一种</h2>
+<p>不同公司的 PMO 权力和定位差别很大，业内通常分为三种类型。搞清楚自己属于哪一种，才能摆正做事的姿势。</p>
+<div class="table-wrap">
+<table>
+  <tr><th>类型</th><th>通俗理解</th><th>管什么</th><th>话语权</th><th>常见于</th></tr>
+  <tr><td><strong>支持型</strong><br>Supportive</td><td>“服务台”</td><td>提供模板、培训、最佳实践，项目找上门才帮忙</td><td>弱，建议为主</td><td>项目管理文化刚起步的公司</td></tr>
+  <tr><td><strong>控制型</strong><br>Controlling</td><td>“质检站”</td><td>要求项目遵循统一流程、使用统一工具，做合规检查</td><td>中，流程有强制力</td><td>多数互联网大中型公司</td></tr>
+  <tr><td><strong>指令型</strong><br>Directive</td><td>“司令部”</td><td>直接管理项目，项目经理向 PMO 汇报</td><td>强，直接指挥</td><td>强矩阵组织、交付型企业</td></tr>
+</table>
+</div>
+<div class="callout tip">
+  <div class="callout-title">实战建议</div>
+  <p>多数互联网公司的 PMO 介于支持型与控制型之间。<strong>不要用指令型的姿态去做支持型的岗位</strong>——没有对应授权却摆出指挥的架子，是新手 PMO 最容易翻车的地方。先靠服务建立信任，再靠信任拿到授权。</p>
+</div>
+
+<h2><span class="sec-num">1.4</span>PMO 和项目经理，到底有什么区别</h2>
+<p>这是被问得最多的问题。一句话区分：<strong>项目经理对“一个项目的成败”负责，PMO 对“一群项目的秩序和组织的交付能力”负责。</strong></p>
+<div class="table-wrap">
+<table>
+  <tr><th>维度</th><th>项目经理（PM）</th><th>PMO</th></tr>
+  <tr><td>视角</td><td>单个项目内部</td><td>跨项目、跨团队、组织级</td></tr>
+  <tr><td>核心产出</td><td>项目按时按质交付</td><td>流程、机制、数据、资源协调、经验沉淀</td></tr>
+  <tr><td>时间维度</td><td>项目生命周期（有始有终）</td><td>持续运转（没有“结项”）</td></tr>
+  <tr><td>典型一天</td><td>盯需求、盯开发、盯测试</td><td>看全局风险、调资源、修流程、做汇报</td></tr>
+  <tr><td>成功标准</td><td>这个项目成了</td><td>项目普遍更快更稳，组织能力变强了</td></tr>
+</table>
+</div>
+<p>在很多公司，PMO 成员也会亲自下场管重点项目——这很正常。但要清楚：<strong>下场管项目是手段，建立组织能力才是目的。</strong>如果 PMO 只是一群救火的项目经理，那公司永远需要救火。</p>
+
+<h2><span class="sec-num">1.5</span>PMO 凭什么创造价值：三个“看得见”</h2>
+<p>PMO 不写代码、不出设计稿，价值常被质疑“虚”。其实 PMO 的价值可以非常具体，概括为三个“看得见”：</p>
+<div class="steps">
+  <div class="step"><div class="step-body">
+    <h4>让进展和风险看得见（透明）</h4>
+    <p>统一的项目看板、健康度报告、风险预警，让管理层不用逐个问，就知道几十个项目的真实状态。决策快了，失真少了。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>让资源和优先级看得见（秩序）</h4>
+    <p>把“谁嗓门大谁先做”变成“按公开规则排序”。资源冲突有裁决机制，重要的事不再被紧急的事挤掉。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>让经验和能力看得见（沉淀）</h4>
+    <p>复盘结论进知识库，踩过的坑变成检查项，新项目经理三个月就能上手原本要摸索一年的东西。组织有了记忆。</p>
+  </div></div>
+</div>
+
+<div class="callout warn">
+  <div class="callout-title">常见误区</div>
+  <ul>
+    <li><strong>误区一：PMO 就是开会发周报的。</strong>周报和会议只是载体，背后是信息透明机制。只会转发信息、不加分析判断的 PMO，确实会沦为“人肉转发器”。</li>
+    <li><strong>误区二：PMO 是监工，和团队是对立的。</strong>好的 PMO 帮团队挡需求、争资源、清障碍，团队应该抢着要，而不是躲着走。</li>
+    <li><strong>误区三：上了 PMO 流程，项目就不会延期。</strong>PMO 降低的是“意外”和“失控”，不能消灭不确定性。承诺“有我在就不延期”等于给自己挖坑。</li>
+  </ul>
+</div>
+
+<h2><span class="sec-num">1.6</span>新手常见问题</h2>
+<div class="qa">
+  <div class="q">我们公司只有我一个 PMO，什么都要管，该从哪入手？</div>
+  <div class="a">先做“透明”这件事：建一张全项目状态总览表，每周更新，发给管理层和各团队负责人。这件事成本最低、见效最快、最容易建立信任。有了信任，再推流程和机制。</div>
+  <div class="q">团队觉得我是来“管他们”的，很抵触怎么办？</div>
+  <div class="a">头三个月只做两类事：帮他们解决跨团队卡点（他们搞不定的协调），帮他们减少无效会议和重复汇报（他们讨厌的负担）。先当“帮手”再当“裁判”，顺序不能反。</div>
+  <div class="q">PMO 需要懂技术吗？</div>
+  <div class="a">不需要会写代码，但必须懂研发流程的常识：需求评审、技术方案、联调、测试、发布各环节大概要多久、容易卡在哪。否则排期谈判时没有判断力，只能被动接受团队报的数字。</div>
+</div>
+
+<div class="actions">
+  <div class="actions-title">本章行动清单</div>
+  <ul>
+    <li>判断你所在公司的 PMO 属于支持型 / 控制型 / 指令型（对照 1.3 的表），写下一句你的定位。</li>
+    <li>用一句话向一个非同行朋友解释 PMO 是干嘛的——讲不清就重读 1.1 的交通比喻。</li>
+    <li>列出你负责的项目里，三个'项目与项目之间的缝隙'（依赖、资源、信息），这就是你的主战场。</li>
+  </ul>
+</div>
+
+<div class="chapter-summary">
+  <h2>本章要点</h2>
+  <ul>
+    <li>PMO 是组织的“交通指挥系统”：不开车，但决定整体通行效率。</li>
+    <li>PMO 解决的是项目之间、项目与组织之间“缝隙里的问题”：信息断层、资源打架、重复踩坑。</li>
+    <li>三种类型——支持型、控制型、指令型——先搞清楚自己的授权，再决定做事姿势。</li>
+    <li>PM 对一个项目负责，PMO 对一群项目的秩序和组织能力负责。</li>
+    <li>PMO 的价值 = 三个看得见：进展风险看得见、资源优先级看得见、经验能力看得见。</li>
+  </ul>
+</div>
+
+<nav class="pager" id="pager"></nav>
+<footer class="site-footer">PMO 工作手册 · 用通俗的语言，讲专业的项目管理</footer>
+</main>
+</div>
+
+<script src="assets/chapters.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/edit.js"></script>
+</body>
+</html>

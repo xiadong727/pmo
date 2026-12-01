@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>try{if(localStorage.getItem("pmo_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 11 章 数据度量与项目健康度 · PMO 工作手册</title>
+<meta name="description" content="PMO 想摆脱“凭感觉说话”的标签，就必须学会用数据。但数据是双刃剑：用对了是组织的手术刀，用错了就是压垮团队的 KPI 镣铐。这一章讲怎么度量、度量什么、以及怎么防止度量本身变成问题。">
+<meta name="author" content="天迟同学">
+<meta property="og:type" content="article">
+<meta property="og:title" content="第 11 章 数据度量与项目健康度 · PMO 工作手册">
+<meta property="og:description" content="PMO 想摆脱“凭感觉说话”的标签，就必须学会用数据。但数据是双刃剑：用对了是组织的手术刀，用错了就是压垮团队的 KPI 镣铐。这一章讲怎么度量、度量什么、以及怎么防止度量本身变成问题。">
+<meta property="og:site_name" content="PMO 工作手册">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="ch10">
+<button class="menu-toggle" id="menu-toggle">☰</button>
+<div class="sidebar-mask" id="sidebar-mask"></div>
+
+<div class="layout">
+<aside class="sidebar" id="site-nav"></aside>
+<main class="main">
+<div class="content">
+
+<header class="chapter-head">
+  <div class="chapter-no">CHAPTER 11 · 进阶篇</div>
+  <h1>数据度量与项目健康度</h1>
+  <p class="chapter-intro">PMO 想摆脱“凭感觉说话”的标签，就必须学会用数据。但数据是双刃剑：用对了是组织的手术刀，用错了就是压垮团队的 KPI 镣铐。这一章讲怎么度量、度量什么、以及怎么防止度量本身变成问题。</p>
+</header>
+
+<h2><span class="sec-num">11.1</span>为什么度量：感觉会骗人</h2>
+<p>没有度量之前，项目管理靠三种错觉运转：“我觉得这个项目还行”“大家都说挺顺利的”“上次也是这么干的没出事”。度量把组织从“感觉世界”拽回“事实世界”：</p>
+<ul>
+  <li>它让模糊的问题变得可以被讨论——不是“感觉有点慢”，而是“过去三个月迭代周期从 5 天涨到了 9 天，涨在联调等待上”。</li>
+  <li>它让改进可以被验证——流程改了到底有没有用？看数字，不看嘴。</li>
+  <li>它让管理层的判断有了锚——高管拍脑袋拍走的决心，数据能帮他们拍回来。</li>
+</ul>
+<div class="quote">数据不是为了证明谁对谁错，而是为了让组织的判断从“我觉得”变成“我们看”。</div>
+<div class="principle"><span class="principle-label">原理注</span>为什么度量一旦用于排名就会失效？因为人会为指标优化，而不是为目标优化——这就是古德哈特定律（本章 10.3 详述）。度量用于“改进”时，数据是照妖镜，照出问题；用于“排名”时，数据变成化妆镜，人人都想把它修饰得好看。<strong>同一个数字，换了用途，就换了性质。</strong></div>
+
+<h2><span class="sec-num">11.2</span>度量什么：三类核心指标</h2>
+<p>指标不是越多越好。一个好的指标体系通常控制在 10 个以内，分三类：</p>
+<div class="table-wrap">
+<table>
+  <tr><th>类别</th><th>指标</th><th>定义</th><th>看什么</th></tr>
+  <tr><td rowspan="3"><strong>交付</strong></td><td>准时率</td><td>按承诺日期或里程碑完成的项目占比</td><td>承诺的可信度</td></tr>
+  <tr><td>交付周期</td><td>从需求确认到上线的时间</td><td>整体流速，趋势比单点重要</td></tr>
+  <tr><td>吞吐量</td><td>单位时间完成的需求/项目数</td><td>产能变化，配合周期一起看</td></tr>
+  <tr><td rowspan="2"><strong>质量</strong></td><td>缺陷逃逸率</td><td>上线后才发现的缺陷数 / 总缺陷数</td><td>测试环节的有效性</td></tr>
+  <tr><td>线上事故</td><td>按严重等级统计的事故次数与时长</td><td>稳定性和流程的有效性</td></tr>
+  <tr><td rowspan="3"><strong>健康</strong></td><td>需求变更率</td><td>周期内范围变更的需求占比</td><td>上游需求的稳定性</td></tr>
+  <tr><td>资源利用率</td><td>有效投入人日 / 可投入人日</td><td>是否有瓶颈或闲置（健康区间 80-85%）</td></tr>
+  <tr><td>返工率</td><td>因返工/需求变更重做的工作量占比</td><td>流程前端的决策质量</td></tr>
+</table>
+</div>
+<div class="callout tip">
+  <div class="callout-title">实战建议：指标的生命周期是“先少、后准、再全”</div>
+  <p>新手 PMO 常犯的错是一上来铺 30 个指标，三个月后一份都算不准。建议从 3 个指标开始（比如准时率、交付周期、事故数），手工或半自动统计三个月，建立一致的计算口径和团队信任，再逐步扩展。<strong>一个数据可信的指标，胜过三十个含糊的报表。</strong></p>
+</div>
+
+<h2><span class="sec-num">11.3</span>古德哈特定律：指标一旦成为考核目标就会失真</h2>
+<p>这是度量体系里最重要、也最常被无视的一条定律：<strong>当一个指标成为考核目标，它就不再是好的度量。</strong></p>
+<div class="table-wrap">
+<table>
+  <tr><th>指标</th><th>当它成为 KPI 时会发生什么</th><th>正确的用法</th></tr>
+  <tr><td>准时率</td><td>项目经理倾向把日期报得宽松，或在末期疯狂砍需求</td><td>同时看范围完成度，对“准时但缩水”的交付要追问</td></tr>
+  <tr><td>代码行数/故事点</td><td>灌水膨胀、虚假拆分</td><td>用容量规划，绝不用来考核个人</td></tr>
+  <tr><td>缺陷数</td><td>少报、漏报，或者把缺陷转成“优化项”</td><td>配合逃逸率和线上事故一起看</td></tr>
+  <tr><td>资源利用率</td><td>把 100% 排满，换取数字好看，牺牲弹性</td><td>看区间不看单点，100% 是报警信号不是目标</td></tr>
+</table>
+</div>
+<div class="callout warn">
+  <div class="callout-title">核心原则：度量用于“改进”，不用于“排名”</div>
+  <p>同一个指标，用于团队自省改进时是良药，用于个人绩效考核时是毒药。PMO 要守住一条线：<strong>我们生产数据是为了让组织看清问题，不是为了让谁在绩效排名里难堪。</strong>如果公司硬要把度量挂到考核上，PMO 要在指标设计上序列化——用组合指标、团队级指标、趋势指标，避免单点指标直接对应个人。</p>
+</div>
+
+<h2><span class="sec-num">11.4</span>项目健康度模型：多维度打分</h2>
+<p>单一指标（如准时率）无法代表项目的整体健康。一个实用的健康度模型通常组合 4-5 个维度：</p>
+<div class="callout tool">
+  <div class="callout-title">工具卡：项目健康度五维评分</div>
+  <div class="table-wrap">
+  <table>
+    <tr><th>维度</th><th>评分（1-5 分）</th><th>采信依据</th></tr>
+    <tr><td><strong>进度</strong></td><td>里程碑偏差、剩余工作量 vs 剩余时间</td><td>计划 vs 实际数据</td></tr>
+    <tr><td><strong>范围</strong></td><td>需求变更频率、范围蔓延程度</td><td>变更记录</td></tr>
+    <tr><td><strong>质量</strong></td><td>缺陷密度、逃逸缺陷、技术债新增</td><td>测试数据、代码评审</td></tr>
+    <tr><td><strong>风险</strong></td><td>未关闭高风险的数量与严重度</td><td>风险登记册</td></tr>
+    <tr><td><strong>团队</strong></td><td>投入稳定性、加班强度、士气信号</td><td>资源记录、一对一口碑</td></tr>
+  </table>
+  </div>
+  <p>总分 25 分：20 分以上健康（绿），15-20 分关注（黄），15 分以下预警（红）。<strong>分数本身不重要，重要的是五个维度的雷达图——它一眼就能指出项目烂在哪一块。</strong></p>
+</div>
+<div class="callout case">
+  <div class="callout-title">真实案例：准时率 90% 的项目，健康度只有 12 分</div>
+  <p class="case-line"><span class="cp cp-bg">背景</span>某 SaaS 公司的一个大客户定制项目，连续两个季度准时率都是满分——所有里程碑都“按时达成”。但 PMO 的健康度模型给它打出了 12 分预警：范围维度 2 分（半年变更 37 次，需求像搭乐高一样往上加）、团队维度 2 分（核心成员连续两个月周末加班，两人已在看机会）。</p>
+  <p class="case-line"><span class="cp cp-d">决策</span>PMO 没有只看准时率，而是把五维雷达图摆到项目发起人面前：“这个项目表面上在赢，实际上靠的是透支团队的最后一口气，而且交付的东西已经被改得和最初目标不一样了。”</p>
+  <p class="case-line"><span class="cp cp-r">结果</span>发起人当场决定砍掉非必要的定制需求，并补了两个外包人力。三个月后，想走的人留了下来，项目按期收尾。</p>
+  <p class="case-line"><span class="cp cp-l">启示</span><strong>单一指标可以被粉饰，多维度雷达图不能。</strong>准时率 90% 的项目可能早已千疮百孔——只看一个数，等于闭上一只眼睛开车。</p>
+</div>
+
+<h2><span class="sec-num">11.5</span>报表体系：给谁看，看什么</h2>
+<p>同一份数据，对不同的人要用不同的“切法”。一张报表打天下，等于没人看：</p>
+<div class="table-wrap">
+<table>
+  <tr><th>读者</th><th>关心什么</th><th>报表形态</th><th>频率</th></tr>
+  <tr><td><strong>高管</strong></td><td>整体盘面、异常、要什么决策</td><td>一页纸：组合总览 + 3 个需关注项 + 1 个决策请求</td><td>月度</td></tr>
+  <tr><td><strong>项目负责人</strong></td><td>自己项目细节、跨项目依赖</td><td>健康度仪表盘 + 依赖地图</td><td>周度</td></tr>
+  <tr><td><strong>团队</strong></td><td>我手上的活、迭代节奏、阻塞</td><td>看板 + 燃尽图</td><td>每日/迭代</td></tr>
+  <tr><td><strong>PMO 自己</strong></td><td>趋势、根因、改进验证</td><td>完整数据台账 + 趋势分析</td><td>持续</td></tr>
+</table>
+</div>
+
+<h2><span class="sec-num">11.6</span>数据怎么采集才不增加团队负担</h2>
+<p>度量体系最大的落地阻力是“又要填表”。三条原则让数据采集近乎隐形：</p>
+<ul>
+  <li><strong>能自动取的不手填：</strong>从研发工具链（需求系统、代码仓库、CI/CD、缺陷系统）里自动抽取数据。手填的数据既不准也没人爱填。</li>
+  <li><strong>只采“副产品”：</strong>团队做事过程中自然产生的数据（工单状态、提交记录、缺陷流转）优先；为了度量专门设计的数据采集，尽量砍掉。</li>
+  <li><strong>口径先对齐再采集：</strong>“准时率”的日期以哪个为准？“缺陷”怎么算？口径不统一，采再多数据也是各说各话。先和各方把定义写下来，再开始。</li>
+</ul>
+
+<h2><span class="sec-num">11.7</span>用数据讲故事：趋势比快照有价值</h2>
+<p>单个数据点人尽可辩，趋势不会撒谎。汇报数据时，记住三个“远比”：“这个月准时率 70%”毫无信息量；“准时率从半年前的 85% 滑到 70%，主要滑在跨团队联调环节”——这才是一个可以驱动行动的判断。数据只有被解读出“含义”和“动作”，才是真正的度量。</p>
+<div class="callout tip">
+  <div class="callout-title">实战建议：给每个异常数据配一个假设</div>
+  <p>报告里出现异常数据时，不要只丢数字，带一条你的假设：“交付周期这个月涨了 40%，我怀疑是 A 中台改造导致的联调排队，本周会和交易团队确认，下周给结论。”管理层要的不是报表，是洞察——洞察 = 数据 + 解读 + 下一步。</p>
+</div>
+
+<h2><span class="sec-num">11.8</span>用数据做风险雷达：异常扫描与“台风眼”</h2>
+<p>度量最高级的用法，不是事后汇报，而是<strong>事前预警</strong>——在乌云还没变成风暴时就发现它。这需要两类扫描：</p>
+<div class="table-wrap">
+<table>
+  <tr><th>扫描类型</th><th>看什么信号</th><th>怎么发现</th></tr>
+  <tr><td><strong>单项目异常扫描</strong></td><td>进度异常（迭代即将/已经逾期）、范围异常（需求变更数远高于均值）、士气异常（持续加班、吐槽集中）</td><td>每日扫一眼 PMO 仪表盘，让<strong>数据替你报警</strong>，而不是等汇报</td></tr>
+  <tr><td><strong>跨项目"台风眼"</strong></td><td>多个关键项目都依赖同一个将要交付的中台/能力；两个 P0 项目在同一时间抢同一个核心团队</td><td>靠一张<strong>项目依赖地图</strong>——这是单个 PM 看不到、只有 PMO 全局视角才能识别的系统性风险</td></tr>
+</table>
+</div>
+<div class="callout case">
+  <div class="callout-title">真实案例：一个"台风眼"提前两周被拆掉</div>
+  <p class="case-line"><span class="cp cp-bg">背景</span>PMO 在维护项目依赖地图时发现：三个 P0 级项目的上线都依赖交易中台将在下月中旬交付的一个新接口，而这个中台团队本身还在支援另一个紧急项目。</p>
+  <p class="case-line"><span class="cp cp-d">决策</span>这就是典型的"台风眼"——一旦这个接口延期，三个项目会连锁爆雷。PMO 立刻把它升级到管理层：把中台这个接口从"普通需求"提为"关键路径保障项"，锁定专人、专人周报进度，并推动三个项目各准备一套"降级到旧接口"的预案。</p>
+  <p class="case-line"><span class="cp cp-r">结果</span>接口最终按期交付；即便中途曾出现两天风险，三套降级预案也让各项目都有退路。</p>
+  <p class="case-line"><span class="cp cp-l">启示</span>单个项目看，谁都不觉得有问题——大家都"按计划进行"。只有站在全局，才看得见那个"所有人都依赖同一个点"的致命结构。<strong>PMO 最不可替代的能力，就是把全局数据拼成别人看不到的那张地图。</strong></p>
+</div>
+<div class="principle"><span class="principle-label">原理注</span>为什么"台风眼"比"单点延期"危险得多？因为单点延期只是局部损失，而一个被多个项目共同依赖的节点一旦失守，延期会被<strong>成倍放大、连锁传导</strong>。风险不是平均分布的，它高度集中在"共用节点"上。全局视角的全部意义，就是提前看见这些共用的、被低估的咽喉。</div>
+
+<h2><span class="sec-num">11.9</span>新手常见问题</h2>
+<div class="qa">
+  <div class="q">我们团队本身很乱，数据也乱七八糟，度量从哪开始？</div>
+  <div class="a">从“最痛的一个问题 + 一个最粗的指标”开始。比如团队最痛的是总延期，那就先只统计“项目承诺日期 vs 实际交付日期”，手工记都行，连续记三个月。先建立“用数据说话”的习惯和信任，再谈体系。千万别在组织还没形成数据习惯时，就上复杂的 BI 系统。</div>
+  <div class="q">一推度量，大家就觉得是要考核我们，抵触很重，怎么办？</div>
+  <div class="a">用行动证明三件事：第一，一开始的数据只给团队自己看，不往上传；第二，发现的问题先问“需要 PMO 帮你们解决什么”，而不是“谁的责任”；第三，主动公开自己 PMO 的工作数据（连 PMO 都度量自己，说服力最强）。抵触的本质是“数据会不会被用来打我”，你的每一次使用方式都在回答这个问题。</div>
+  <div class="q">指标和数据都很好，但高管不看，怎么让数据被用起来？</div>
+  <div class="a">高管不看通常是因为报表给的是“过程数据”而非“决策信息”。换位思考：高管早上打开你的报告，最想知道的是什么？——哪些事要黄、我要做什么决定、钱和人在哪最紧张。把报告重写成“三个异常 + 一个决策请求”，把细节收进附录。当高管发现看一眼就够做决定时，他自然会养成看的习惯。</div>
+</div>
+
+<div class="actions">
+  <div class="actions-title">本章行动清单</div>
+  <ul>
+    <li>先手算三个指标跑一个月：交付周期、准时率、变更次数——别等平台。</li>
+    <li>给你的重点项目打一次五维健康度分，把最低分维度写进周报。</li>
+    <li>画一张项目依赖地图，找出被多个项目共同依赖的'台风眼'。</li>
+  </ul>
+</div>
+
+<div class="chapter-summary">
+  <h2>本章要点</h2>
+  <ul>
+    <li>度量的目的：让判断从“我觉得”变成“我们看”，让改进可以被验证。</li>
+    <li>指标控制在 10 个以内，分交付、质量、健康三类；先少、后准、再全。</li>
+    <li>古德哈特定律：指标一旦成为考核目标就会失真——度量用于改进，不用于排名。</li>
+    <li>项目健康度看五维雷达图（进度/范围/质量/风险/团队），单一指标可以被粉饰，雷达图不能。</li>
+    <li>数据采集靠工具自动取数；汇报讲趋势、配假设：洞察 = 数据 + 解读 + 下一步。</li>
+  </ul>
+</div>
+
+<nav class="pager" id="pager"></nav>
+</div>
+<footer class="site-footer">PMO 工作手册 · 用通俗的语言，讲专业的项目管理</footer>
+</main>
+</div>
+
+<script src="assets/chapters.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/edit.js"></script>
+</body>
+</html>

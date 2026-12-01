@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>try{if(localStorage.getItem("pmo_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 4 章 项目计划与排期管理 · PMO 工作手册</title>
+<meta name="description" content="“计划赶不上变化”是项目圈最流行的借口。但好的计划从来不是为了预测未来，而是为了暴露依赖、对齐预期、留出余地。这一章讲怎么把计划从“拍脑袋”变成“讲道理”。">
+<meta name="author" content="天迟同学">
+<meta property="og:type" content="article">
+<meta property="og:title" content="第 4 章 项目计划与排期管理 · PMO 工作手册">
+<meta property="og:description" content="“计划赶不上变化”是项目圈最流行的借口。但好的计划从来不是为了预测未来，而是为了暴露依赖、对齐预期、留出余地。这一章讲怎么把计划从“拍脑袋”变成“讲道理”。">
+<meta property="og:site_name" content="PMO 工作手册">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="ch04">
+<button class="menu-toggle" id="menu-toggle">☰</button>
+<div class="sidebar-mask" id="sidebar-mask"></div>
+
+<div class="layout">
+<aside class="sidebar" id="site-nav"></aside>
+<main class="main">
+<div class="content">
+
+<header class="chapter-head">
+  <div class="chapter-no">CHAPTER 04 · 实战篇</div>
+  <h1>项目计划与排期管理</h1>
+  <p class="chapter-intro">“计划赶不上变化”是项目圈最流行的借口。但好的计划从来不是为了预测未来，而是为了暴露依赖、对齐预期、留出余地。这一章讲怎么把计划从“拍脑袋”变成“讲道理”。</p>
+</header>
+
+<h2><span class="sec-num">4.1</span>为什么计划总是不准</h2>
+<p>先承认一个事实：计划一定不准。但“不准”有两种——误差 10% 的不准和误差 100% 的不准，前者正常，后者说明计划方法有病。常见病因有三个：</p>
+<ul>
+  <li><strong>乐观偏差：</strong>人在估算时天然想象“一切顺利”的剧本，忘了评审要返工、联调会卡住、中间有人请假。心理学上这叫“规划谬误”，人人都有，无法根除，只能用方法对冲。</li>
+  <li><strong>隐藏依赖：</strong>排期时只算了自己团队的活，没算“等 B 团队接口”“等法务审批”“等第三方回复”。项目延期的原因里，等待往往比干活占的时间还多。</li>
+  <li><strong>缓冲被吃掉：</strong>每个人估算时都偷偷留了余量，但帕金森定律说“工作会膨胀到填满所有可用时间”——留的缓冲总会被用光，而真正的意外来临时反而没有缓冲了。</li>
+</ul>
+<div class="quote">计划的价值不在于“准”，而在于让所有人看见同一张地图——偏离的时候才知道偏了多少、往哪修正。</div>
+<div class="principle"><span class="principle-label">原理注</span>既然计划一定不准，为什么还要做？因为计划的真正作用不是“预测未来”，而是<strong>在开工前逼所有人对齐同一套假设</strong>：谁依赖谁、什么时候要什么。没有计划的团队，偏离了都不知道自己在偏离；有计划的团队，至少能在第一时间发现偏差、及时纠偏。计划是纠偏的基准线，不是预言。</div>
+<div class="principle"><span class="principle-label">原理注</span>排期谈判的本质是"铁三角"里的取舍：<strong>时间、范围、质量，三者只能同时保住两个</strong>。时间往往是给定的（业务窗口、监管红线），质量是底线（不能出事故），于是真正能动的只有范围。但要注意——范围也有两层：<strong>目标是刚性的，实现路径是无穷的</strong>。高手从不轻易砍目标，而是换一条更轻的路径去达成同一个目标（第 9 章"第一性原理破局术"会把这套拆解方法完整展开）。</div>
+
+<h2><span class="sec-num">4.2</span>WBS：把大象切成能下锅的块</h2>
+<p>排期不准的第一大技术原因是任务太粗。“开发会员系统，4 周”——这种粒度的估算等于算命。<strong>WBS（工作分解结构）</strong>就是把大任务逐层拆小，拆到能被估算、能被跟踪为止。</p>
+<div class="callout tool">
+  <div class="callout-title">工具卡：WBS 分解操作指南</div>
+  <p><strong>怎么拆：</strong>按交付物拆（不是按部门拆）。会员系统 → 注册登录模块 / 等级体系 / 权益发放 / 管理后台 → 每个模块再拆到具体任务。</p>
+  <p><strong>拆到什么粒度：</strong>遵循“2-5 天原则”——每个最底层任务的工作量在 2 到 5 个人日之间。太粗无法暴露风险，太细管理成本爆炸。</p>
+  <p><strong>检验标准（100% 法则）：</strong>子任务加起来必须等于父任务的全部——漏了“数据迁移”“灰度方案”“埋点”这类隐形工作，排期一定崩。</p>
+  <p><strong>常见遗漏清单：</strong>技术方案评审、联调环境准备、测试用例编写、Bug 修复周期、安全/合规审查、灰度发布、文档交接。排期时逐条核对。</p>
+</div>
+
+<h2><span class="sec-num">4.3</span>里程碑：项目的心跳节奏</h2>
+<p>WBS 是给执行团队看的，里程碑是给所有干系人看的。设定里程碑有三条原则：</p>
+<ul>
+  <li><strong>可验证：</strong>“完成联调”是糊的，“核心链路联调通过、阻塞性缺陷清零”才可验证。每个里程碑要回答“拿什么证明到了”。</li>
+  <li><strong>有节奏：</strong>间隔 2-4 周最佳。间隔太长，中间失控了没人知道；太密，汇报成本高过价值。</li>
+  <li><strong>倒排与正排结合：</strong>先从 deadline 倒排出各节点的“最晚时间”，再用 WBS 正排出“实际需要时间”。两者冲突时，<strong>当场摊牌</strong>——砍范围、加资源或移日期，三选一。把冲突藏起来“先干了再说”，等于把雷埋给未来。</li>
+</ul>
+<div class="callout case">
+  <div class="callout-title">真实案例：倒排出来的“不可能三角”</div>
+  <p class="case-line"><span class="cp cp-bg">背景</span>某金融 App 要在 6 月 30 日前完成监管要求的改造，业务方 4 月才提需求。倒排发现：扣除测试和灰度，开发只剩 5 周；而按 WBS 正排实际需要 9 周。</p>
+  <p class="case-line"><span class="cp cp-d">决策</span>项目经理想“挤一挤加班扛过去”，PMO 坚持把差距摆上桌：三个选项——砍掉二期功能只保合规必选项、从另一条业务线借 3 个人、或接受延期。管理层最终选择“两件事都做”（砍功能 + 借人）。</p>
+  <p class="case-line"><span class="cp cp-r">结果</span>项目在 6 月 25 日上线，赶在监管红线前完成。</p>
+  <p class="case-line"><span class="cp cp-l">启示</span>事后 CTO 说：“幸亏当时把账算清楚了。要是靠加班硬顶，顶不住的时候已经没有回旋余地了。”<strong>排期谈判最大的价值，是把不可能提前暴露在还有选项的时候。</strong></p>
+</div>
+
+<h2><span class="sec-num">4.4</span>排期谈判：怎么核工时、怎么谈不伤和气</h2>
+<p>团队报上来的排期，PMO 要不要挑战？要，但讲方法。</p>
+<h3>核估算的三个工具</h3>
+<ul>
+  <li><strong>拆开看：</strong>“这 20 天是怎么构成的？”能清晰拆出子项的估算通常靠谱；支支吾吾整段报数的，让他回去做 WBS 再来。</li>
+  <li><strong>历史对照：</strong>“上次类似规模的功能用了 12 天，这次 25 天多在哪里？”用事实提问，不用感觉施压。</li>
+  <li><strong>三点估算：</strong>对不确定性高的任务，让团队报三个数——最乐观 O、最可能 M、最悲观 P，取期望值 (O + 4M + P) ÷ 6。这个方法最大的作用不是算出精确数字，而是逼着大家讨论“最悲观的情况是什么”，把风险说出口。</li>
+</ul>
+<h3>谈判的姿势</h3>
+<p>核心心法：<strong>挑战估算，不挑战人品。</strong>永远不说“你们是不是报多了”，而是问“哪些部分不确定性最大？我们能不能做点什么降低它？”把对抗性的砍工期，变成合作性的降风险。另外，缓冲要公开化：与其让每人偷藏余量，不如在项目层面设一个公开的缓冲池（总工期的 10-15%），谁遇到意外谁申请——缓冲透明了，反而没人乱用。</p>
+<div class="callout tip">
+  <div class="callout-title">实战建议：PMO 要攒自己的“体感数据库”</div>
+  <p>平时留心记录：一个中型需求从评审到上线平均多久、联调一般占开发的几分之一、每轮测试大概发现多少 Bug。这些体感数字是你核排期的底气。没有体感的 PMO 在排期谈判里只能当复读机。</p>
+</div>
+
+<h2><span class="sec-num">4.5</span>依赖管理：项目死在等待上</h2>
+<p>跨团队项目中，最危险的任务不是最难的，而是<strong>依赖别人的</strong>。PMO 要在计划阶段就建立“依赖地图”：</p>
+<div class="table-wrap">
+<table>
+  <tr><th>依赖项</th><th>提供方</th><th>需求方</th><th>承诺时间</th><th>影响</th><th>状态</th></tr>
+  <tr><td>订单查询接口 V2</td><td>交易中台</td><td>会员项目组</td><td>5月10日</td><td>阻塞权益发放开发</td><td>🟡 有风险</td></tr>
+  <tr><td>实名认证资质</td><td>法务部</td><td>会员项目组</td><td>5月20日</td><td>阻塞上线</td><td>🟢 正常</td></tr>
+  <tr><td>推送通道扩容</td><td>基础架构部</td><td>会员项目组</td><td>6月1日</td><td>影响触达功能</td><td>🔴 已延迟</td></tr>
+</table>
+</div>
+<p>三条管理动作：依赖必须有<strong>对方负责人确认的承诺时间</strong>（口头“差不多那时候”不算数）；承诺时间前一周主动确认一次（别等到期才发现黄了）；外部依赖一律比内部任务多留缓冲。</p>
+
+<h2><span class="sec-num">4.6</span>基线与变更：计划定了，还能改吗</h2>
+<p>计划评审通过后要“设基线”——存档一份正式版本，之后的实际进展都和它对比。基线的意义是让变更有迹可循：改了什么、为什么改、谁同意的。</p>
+<p>变更管理的原则是<strong>分级处理</strong>：不影响里程碑的小调整，项目经理自主决定；影响里程碑或资源的变更，走变更评审（可以很轻量，一封邮件说清“变什么、为什么、影响什么、谁批准”即可）；影响项目目标或交付日期的重大变更，上升到发起人拍板。</p>
+<div class="callout warn">
+  <div class="callout-title">常见误区</div>
+  <ul>
+    <li><strong>误区一：把计划当圣旨。</strong>情况变了还死守原计划，是用战术勤奋掩盖战略僵化。基线可以变，但要走明路。</li>
+    <li><strong>误区二：把计划当草稿。</strong>随口就改、改了不留痕，三个月后没人说得清当初承诺是什么，延期也无从问责。</li>
+    <li><strong>误区三：用加班当缓冲。</strong>排期里默认“周末可以加班”，等于把缓冲预支了。真正的意外来临时，团队已经没有弹性，只剩崩溃。</li>
+  </ul>
+</div>
+
+<h2><span class="sec-num">4.7</span>工具选型：甘特图还是燃尽图</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>工具</th><th>长什么样</th><th>适合场景</th><th>提醒</th></tr>
+  <tr><td><strong>甘特图</strong></td><td>横向时间轴上的任务条与依赖线</td><td>瀑布式/里程碑驱动的项目，向管理层展示全局计划</td><td>维护成本高，任务粒度别太细，到里程碑级即可</td></tr>
+  <tr><td><strong>看板</strong></td><td>待办/进行中/已完成的卡片流</td><td>迭代式开发的日常执行跟踪</td><td>限制“进行中”数量，否则就是贴满便签的墙</td></tr>
+  <tr><td><strong>燃尽图</strong></td><td>剩余工作量随时间下降的曲线</td><td>固定周期迭代内看节奏是否健康</td><td>曲线迟迟不降就是预警，别等迭代结束才看</td></tr>
+  <tr><td><strong>里程碑表</strong></td><td>节点 + 日期 + 状态的简单表格</td><td>多项目总览、高层汇报</td><td>形式最朴素，信息密度最高，PMO 最常用</td></tr>
+</table>
+</div>
+<p>原则：<strong>执行层用看板，管理层看里程碑，甘特图用于计划评审，燃尽图用于迭代内自检。</strong>不要试图用一张图满足所有人。</p>
+
+<h2><span class="sec-num">4.8</span>新手常见问题</h2>
+<div class="qa">
+  <div class="q">团队说“需求没定清楚，没法排期”，业务说“你先给个时间我好对外承诺”，死循环怎么破？</div>
+  <div class="a">分两段承诺：先基于当前信息给一个带区间的粗估（如“8-12 周，±30%”），同时约定需求冻结日期，冻结后 3 天内给精确排期。关键是教育业务方：区间估算不是不负责任，假装精确才是。</div>
+  <div class="q">排期刚定完，第二周就变了，基线还有意义吗？</div>
+  <div class="a">恰恰更有意义。变更频繁说明上游（需求或依赖）不稳定，基线和变更记录就是证据：月底拿着“本月变更 11 次，其中 8 次来自需求方向调整”的数据去和业务负责人谈，比抱怨一百句有用。没有基线，你连“变了多少次”都说不出。</div>
+  <div class="q">老板直接定了上线日期，根本没有谈判空间怎么办？</div>
+  <div class="a">日期不可谈时，谈另外两个变量：范围和资源。做法是给老板选择题而不是判断题：“6月30日上线可以，方案 A 砍掉这三个功能，方案 B 从 X 团队借两个人，您选哪个？”老板钦定日期通常是对外有承诺，他需要的是达成路径，不是你的为难。</div>
+</div>
+
+<div class="mainline">
+  <div class="ml-badge">主线案例 · 会员成长体系 2.0 · ②排期/⑥</div>
+<p><strong>第 ② 站 · 排期。</strong>倒排发现硬冲突：业务要赶 7 月大促前上线，WBS 正排却需要 10 周，差 2 周。研发评估"做不完"。</p>
+<p><strong>PMO 的动作：</strong>把差距摆上桌，给出三个选项：砍范围（二期功能后移）、加资源（从数据团队借 1 人做清洗）、移日期（错过大促窗口）。管理层选了前两个。同时把最大的外部依赖——交易中台的订单接口 V2——写进依赖地图，<strong>要来了书面承诺时间 6/10</strong>。后来证明，这个"书面"二字值一个项目。</p>
+</div>
+
+<div class="actions">
+  <div class="actions-title">本章行动清单</div>
+  <ul>
+    <li>挑一个在途项目画 WBS，拆到'能估算、能验收'的粒度，看有没有被遗漏的任务。</li>
+    <li>找出这个项目的关键路径和最大的外部依赖，给依赖加上'书面承诺时间'。</li>
+    <li>下次排期争议时，用'三个选项'(砍范围/加资源/移日期)代替'再挤挤'。</li>
+  </ul>
+</div>
+
+<div class="chapter-summary">
+  <h2>本章要点</h2>
+  <ul>
+    <li>计划不准的三大病因：乐观偏差、隐藏依赖、缓冲被偷吃——方法能对冲，不能根除。</li>
+    <li>WBS 按交付物拆到 2-5 人日粒度，用 100% 法则查漏，警惕隐形工作。</li>
+    <li>里程碑要可验证、2-4 周一个节奏；倒排与正排冲突时当场摊牌，三选一：砍范围、加资源、移日期。</li>
+    <li>排期谈判的心法：挑战估算不挑战人品，用拆解、历史对照、三点估算讲道理；缓冲公开化。</li>
+    <li>依赖是项目最大杀手：建依赖地图、要书面承诺、提前一周确认、外部依赖多留缓冲。</li>
+  </ul>
+</div>
+
+<nav class="pager" id="pager"></nav>
+</div>
+<footer class="site-footer">PMO 工作手册 · 用通俗的语言，讲专业的项目管理</footer>
+</main>
+</div>
+
+<script src="assets/chapters.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/edit.js"></script>
+</body>
+</html>

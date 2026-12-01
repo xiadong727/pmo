@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>try{if(localStorage.getItem("pmo_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>术语表 · PMO 工作手册</title>
+<meta name="description" content="PMO 工作手册术语表：用大白话解释 WBS、RACI、MoSCoW、CCB 等项目管理术语。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="glossary">
+<button class="menu-toggle" id="menu-toggle">☰</button>
+<div class="sidebar-mask" id="sidebar-mask"></div>
+
+<div class="layout">
+<aside class="sidebar" id="site-nav"></aside>
+<main class="main">
+<div class="doc-page">
+
+<h1>术语表</h1>
+<p class="lead">项目管理的术语不少是黑话。这里把全书用到的词翻成大白话——每条先说人话，再给正式定义。按主题分组，Ctrl+F / ⌘F 直接搜。</p>
+
+<h2>角色与组织</h2>
+<dl class="glossary">
+  <dt>PMO<span class="en">Project Management Office · 项目管理办公室</span></dt>
+  <dd>公司里管"一群项目"的那个团队。不开车（不写代码），但负责整座城市的交通秩序。详见第 1 章。</dd>
+  <dt>PM<span class="en">Project Manager · 项目经理</span></dt>
+  <dd>对"一个项目"负责的人。球队队长；PMO 则是教练组 + 联赛办公室。</dd>
+  <dt>Sponsor<span class="en">发起人</span></dt>
+  <dd>项目背后"真正想要这件事、愿意为它拍板和出资源"的高层。没有发起人的项目，遇到坎就会散。</dd>
+  <dt>干系人<span class="en">Stakeholder</span></dt>
+  <dd>所有会被项目影响、或能影响项目的人：老板、业务、用户、法务、财务……立项时漏掉谁，后面谁就来"惊喜"你。</dd>
+  <dt>RACI</dt>
+  <dd>一张"谁负责、谁拍板、谁被咨询、谁被通知"的分工表。R 干活，A 签字，C 提意见，I 被告知。一个任务只能有一个 A。</dd>
+</dl>
+
+<h2>计划与排期</h2>
+<dl class="glossary">
+  <dt>WBS<span class="en">Work Breakdown Structure · 工作分解结构</span></dt>
+  <dd>把大象切成能下锅的块：把"做一个会员系统"拆成一张任务树，拆到每块能估时、能跟踪为止。详见第 4 章。</dd>
+  <dt>里程碑<span class="en">Milestone</span></dt>
+  <dd>项目路上的几块"界碑"：方案评审通过、开发完成、上线。它不是任务，是"到没到"的检查点。</dd>
+  <dt>关键路径<span class="en">Critical Path</span></dt>
+  <dd>从开工到交付"最长的那条依赖链"。它上面任何一个任务晚一天，整个项目就晚一天——所以要盯死它。</dd>
+  <dt>基线<span class="en">Baseline</span></dt>
+  <dd>计划评审通过后"存档"的那一版。之后所有实际进展都和它对比，改了什么、为什么改，有迹可循。</dd>
+  <dt>缓冲<span class="en">Buffer</span></dt>
+  <dd>给不确定性留的余量。好的计划不是排满，而是刻意留白。</dd>
+  <dt>倒排<span class="en">Backward Scheduling</span></dt>
+  <dd>从死线往回推每个节点的最晚时间。监管 6/30 必须上线 → 测试 6/15 开始 → 开发 5/1 启动。</dd>
+</dl>
+
+<h2>需求与范围</h2>
+<dl class="glossary">
+  <dt>MVP<span class="en">Minimum Viable Product · 最小可行产品</span></dt>
+  <dd>先造滑板，别上来就造法拉利。用最小的一套功能验证"用户到底要不要"，再逐步加码。详见第 9 章。</dd>
+  <dt>MoSCoW</dt>
+  <dd>需求分级法：Must（砍了就跑不通）/ Should（没有体验差但能用）/ Could（锦上添花）/ Won't（这期不做）。排期吵架时的裁决尺。</dd>
+  <dt>范围蔓延<span class="en">Scope Creep</span></dt>
+  <dd>"顺便加个小功能"积少成多，项目越做越大、永远做不完。解药是范围基线 + 变更控制。</dd>
+  <dt>变更控制 / CCB<span class="en">Change Control Board</span></dt>
+  <dd>需求中途要改？可以，但要走流程：评估影响 → 谁拍板 → 调整计划。CCB 就是那个拍板的小组。它不是官僚，是给"随口改需求"加上成本。</dd>
+  <dt>PRD / MRD</dt>
+  <dd>产品需求文档 / 市场需求文档。前者讲"做成什么样"，后者讲"为什么值得做"。</dd>
+</dl>
+
+<h2>过程与风险</h2>
+<dl class="glossary">
+  <dt>红黄绿灯<span class="en">RAG Status</span></dt>
+  <dd>项目状态的三色信号：绿=按计划，黄=有偏差但有恢复方案，红=需要管理层介入。重点是判灯标准要客观（如"里程碑偏差超 3 天强制变黄"）。详见第 5 章。</dd>
+  <dt>风险登记册<span class="en">Risk Register</span></dt>
+  <dd>一张活的风险清单：描述、概率、影响、应对、负责人、状态。生命力在每周更新，不更新就是摆设。</dd>
+  <dt>5 Whys</dt>
+  <dd>连问五个"为什么"，从表面现象挖到根因。改错配置 → 为什么没人复核 → 为什么流程没要求……挖到"系统"而不是停在"人"。详见第 8 章。</dd>
+  <dt>升级<span class="en">Escalation</span></dt>
+  <dd>把搞不定的问题按规则上报决策层。不是告状，是机制。四段式：现状 / 影响 / 方案 / 求助。</dd>
+  <dt>复盘<span class="en">Retrospective / Post-mortem</span></dt>
+  <dd>项目后把过程摊开看：哪里做得好（Keep）、哪里有问题（Problem）、下次试什么（Try）。目的是改系统，不是定罪。</dd>
+</dl>
+
+<h2>度量与数据</h2>
+<dl class="glossary">
+  <dt>健康度<span class="en">Project Health</span></dt>
+  <dd>从进度、范围、质量、风险、团队五个维度给项目打分，画成雷达图。单一指标可以粉饰，五维很难同时作假。详见第 11 章。</dd>
+  <dt>古德哈特定律<span class="en">Goodhart's Law</span></dt>
+  <dd>"一个指标一旦成为考核目标，它就不再是好指标"——人会为指标优化而不是为目标优化。所以度量用于改进，不用于排名。</dd>
+  <dt>吞吐率 / 履约率</dt>
+  <dd>吞吐率：单位时间交付了多少需求。履约率：承诺的日期兑现了多少。前者看产能，后者看信用。</dd>
+  <dt>燃尽图<span class="en">Burndown Chart</span></dt>
+  <dd>迭代内"剩余工作量随时间下降"的曲线。理想是斜线下降，现实常是前平后陡——那就是前松后紧的证据。</dd>
+</dl>
+
+<h2>战役与稳定性</h2>
+<dl class="glossary">
+  <dt>全链路压测</dt>
+  <dd>按预估峰值流量（通常 1.5–2 倍）把整条业务链路打一遍，看哪个环节先撑不住。大促前的必修课。详见第 14 章。</dd>
+  <dt>封网 / 代码冻结<span class="en">Code Freeze</span></dt>
+  <dd>大促前约定的"不许再动代码"的纪律线。冻结后只允许减法（关开关、砍功能），不允许加法。</dd>
+  <dt>降级 / 熔断 / 限流</dt>
+  <dd>三种"弃车保帅"的手段：降级=关掉次要功能保主流程；熔断=依赖出问题时果断切断防止雪崩；限流=人太多时排队入场。</dd>
+  <dt>预案<span class="en">Contingency Plan</span></dt>
+  <dd>提前想好"如果 X 发生就做 Y"。没演练过的预案等于没有预案。</dd>
+  <dt>混沌演练<span class="en">Chaos Engineering</span></dt>
+  <dd>故意制造故障（杀节点、断依赖），看系统和团队能不能按预案自愈。花小钱买"想到"。</dd>
+  <dt>红蓝对抗</dt>
+  <dd>蓝军守、红军攻：让最懂系统的人来攻击自己的系统，提前找出漏洞。</dd>
+</dl>
+
+<h2>方法论</h2>
+<dl class="glossary">
+  <dt>第一性原理<span class="en">First Principles</span></dt>
+  <dd>不问"别人怎么做"，只问"这件事的本质是什么"，拆到不可再分再重新组装。本书第 9 章的主角。</dd>
+  <dt>敏捷 / 迭代<span class="en">Agile / Sprint</span></dt>
+  <dd>把大项目切成 1–2 周的小周期，每轮交付一点、反馈一点、修正一点。与瀑布（一次规划到底）相对。</dd>
+  <dt>熵增</dt>
+  <dd>封闭系统不施加外力必然趋向无序。项目同理：需求会蔓延、沟通会失真。PMO 就是那个持续施加秩序的外力。详见第 6 章。</dd>
+  <dt>人月神话<span class="en">The Mythical Man-Month</span></dt>
+  <dd>软件工程经典结论：给已延期的项目加人，往往让它更晚——新人要人带、沟通成本平方级上升。</dd>
+  <dt>PMBOK</dt>
+  <dd>项目管理知识体系指南，PMI 出的"字典"。当工具书查，别通读。</dd>
+</dl>
+
+<nav class="pager" id="pager"></nav>
+</div>
+<footer class="site-footer">PMO 工作手册 · 用通俗的语言，讲专业的项目管理</footer>
+</main>
+</div>
+
+<script src="assets/chapters.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/edit.js"></script>
+</body>
+</html>

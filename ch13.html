@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>try{if(localStorage.getItem("pmo_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 14 章 大促与战役型项目的 PMO · PMO 工作手册</title>
+<meta name="description" content="618、双 11、春节、开学季……这类"日期写死、资源挤爆、全公司上场、不能输"的项目，是互联网 PMO 最标志性的战场。这一章讲清楚：战役和普通项目差在哪、指挥部怎么搭、战时每天干什么、当天怎么稳住、战后怎么沉淀。">
+<meta name="author" content="天迟同学">
+<meta property="og:type" content="article">
+<meta property="og:title" content="第 14 章 大促与战役型项目的 PMO · PMO 工作手册">
+<meta property="og:description" content="618、双 11、春节、开学季……这类"日期写死、资源挤爆、全公司上场、不能输"的项目，是互联网 PMO 最标志性的战场。这一章讲清楚：战役和普通项目差在哪、指挥部怎么搭、战时每天干什么、当天怎么稳住、战后怎么沉淀。">
+<meta property="og:site_name" content="PMO 工作手册">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="ch13">
+<button class="menu-toggle" id="menu-toggle">☰</button>
+<div class="sidebar-mask" id="sidebar-mask"></div>
+
+<div class="layout">
+<aside class="sidebar" id="site-nav"></aside>
+<main class="main">
+<div class="content">
+
+<header class="chapter-head">
+  <div class="chapter-no">CHAPTER 14 · 战役篇</div>
+  <h1>大促与战役型项目的 PMO</h1>
+  <p class="chapter-intro">618、双 11、春节、开学季……这类"日期写死、资源挤爆、全公司上场、不能输"的项目，是互联网 PMO 最标志性的战场。这一章讲清楚：战役和普通项目差在哪、指挥部怎么搭、战时每天干什么、当天怎么稳住、战后怎么沉淀。</p>
+</header>
+
+<h2><span class="sec-num">14.1</span>为什么战役是 PMO 的"大考"</h2>
+<p>战役（Campaign）不是"大一号的项目"，它在三个方面质变，任何一个没接住都会翻车：</p>
+<div class="table-wrap">
+<table>
+  <tr><th>维度</th><th>普通项目</th><th>战役型项目</th></tr>
+  <tr><td>时间</td><td>排期可以谈，延期可协商</td><td>日期写死（大促当天全网开卖），<strong>不可延期</strong></td></tr>
+  <tr><td>协同</td><td>2-3 个团队为主</td><td>几乎全公司：交易、营销、供应链、客服、风控、法务</td></tr>
+  <tr><td>失败代价</td><td>局部损失，可补</td><td>一年就这一次窗口，崩了就是全年营收事故</td></tr>
+  <tr><td>PMO 角色</td><td>过程管控</td><td>半个"作战参谋部"：调度、预警、发令</td></tr>
+</table>
+</div>
+<div class="principle"><span class="principle-label">原理注</span>为什么战役必须有一个"全局指挥部"？因为战时所有团队都进入"各自最优"的局部视角——交易盯稳定性、营销盯流量、供应链盯库存，谁也不为整体负责。人数越多，局部最优叠加起来越是全局最差。指挥部存在的意义，就是在开战前把这些局部拉回同一个作战地图上。</div>
+
+<h2><span class="sec-num">14.2</span>指挥部怎么搭：一个参谋长、三张表</h2>
+<p>别把指挥部搭成"又一层汇报会"。一个能打仗的战役指挥部通常只有三部分：</p>
+<div class="steps">
+  <div class="step"><div class="step-body">
+    <h4>总指挥：有拍板权的那个人</h4>
+    <p>通常是业务一把手或 CEO。他不做细节，只在关键节点做"打不打、砍不砍、要不要熔断"的决策。指挥部若没有一个能当场拍板的人，所有问题都会退化成"回去商量"，战机就没了。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>参谋长（PMO）：管信息与节奏</h4>
+    <p>PMO 是战役里最忙的人，但不做业务决策。职责三件：维护作战地图、盯风险与依赖、组织战前推演和战时节奏。一句话——<strong>他是战役的"中枢神经系统"，不是"肌肉"。</strong></p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>战斗单元：各业务线负责人</h4>
+    <p>交易、营销、仓配、客服各成一个战斗单元，各自有单元负责人，对本单元的目标与执行负责，向指挥部汇报异常、领取协同任务。</p>
+  </div></div>
+</div>
+<div class="callout tool">
+  <div class="callout-title">工具卡：战役作战室的"三张表"</div>
+  <ul>
+    <li><strong>版本火车图：</strong>横轴是日期（T-60 到 T+1），纵列是各系统/团队的发布与冻结节点。所有人一眼看清"谁什么时候上线、什么时候代码冻结、什么时候不许动"。</li>
+    <li><strong>风险热力图：</strong>把全部风险按"概率 × 影响"铺在一张图上，红区（高概率高影响）就是战前每天要盯的靶子，每个都有 Owner 和预案。</li>
+    <li><strong>值班与开关清单：</strong>大促当天的值班表（谁在场、谁 on call）、以及每个系统的降级/限流/熔断开关及触发条件。<strong>这张表在当天救命。</strong></li>
+  </ul>
+</div>
+<p>三张表之外，指挥部还要明确一件最容易扯皮的事：<strong>谁来负责供需的"接缝"</strong>。比如"业务需求的合理性和准入标准谁来把关""压测和现场值班的会议室谁去预定"——这些看似很小的活，如果前期没指定人，到执行时人人都以为"别人会管"，或者几个人重复做、互相等。大促项目组的阵型必须写到"每个关键动作有且只有一个负责人"。</p>
+
+<h2><span class="sec-num">14.3</span>真实大促里最容易被低估的六个执行细节</h2>
+<p>指挥部和大节奏是骨架，真正决定"顺不顺"的往往是一堆琐碎的执行细节。以下六条来自真实的大促实战：</p>
+<div class="steps">
+  <div class="step"><div class="step-body">
+    <h4>① 组织阵型要"先到岗、再开工"</h4>
+    <p>收到大促 PMO 任命的第一时间，先和 PM 对齐已确定的班底，再确认还缺哪些角色、由谁去沟通（通常 PMO 负责补齐）。阵型没齐就急着开工，后面一定在"谁负责这块"上反复扯皮。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>② 里程碑必须倒排到"需求收集截止日"</h4>
+    <p>集团大促时间、全链路压测、封网管控这些节点基本要跟随集团节奏。PMO 要做的不是重新发明时间表，而是<strong>从这些硬节点倒推</strong>：压测前要交付 → 交付前要评审 → 评审前要收需求，于是每一轮的"需求收集截止日"就被算出来了。这是防止后期需求无限涌入的第一道闸。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>③ 需求要有"准入原则 + 特批 SLA"</h4>
+    <p>明确哪些需求才纳入保障范围（比如"与本次大促强相关的规则、玩法、服务保障"，非相关的一律就近安排）。对超过截止日的新增需求，走<strong>特批流程</strong>：业务提交（写清对本次大促的影响和价值）→ 产品评估影响面 → 技术评估交付 → 各级审批。<strong>关键是要设审批 SLA（建议 1 个工作日内回复）</strong>，否则特批本身就变成了新的堵点。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>④ 各域要写"作战手册"，而不只是排班表</h4>
+    <p>作战手册不是值班名单，它要回答四个问题：<strong>职责</strong>（每个值班同学到底负责什么）、<strong>观测</strong>（看哪些核心指标、在哪看）、<strong>协同</strong>（上下游接口人是谁、用电话还是群、怎么升级）、<strong>预案</strong>（重点降级/应急方案、触发条件、执行人和校验人）。没有作战手册，值班就是"一群人坐在一起看大屏"。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>⑤ 值班当天要有"小时报"和"次日日报"</h4>
+    <p>现场值班不是结束就完了。当天由数据/BI 同学牵头出"小时报"（按小时播报核心指标与异常），次日出"日报"（汇总全天数据、事件、处置）。<strong>小时报的价值在战时的信息同步，日报的价值在战后的复盘素材</strong>——两者都不能省。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>⑥ 顺着 PM 的风格调整自己的打法</h4>
+    <p>这是纯软技能，却极其重要。<strong>强控制型的 PM</strong>：提前约定好规则，什么情况下需要先经他确认、哪些信息发出前要过他——别自作主张；<strong>松管理型的 PM</strong>：他会授权你主导，这时你要更主动地从"PM 视角"考虑推进，并主动提醒他"这件事需要您拍板/出席"。拿捏错风格，再专业也处处碰壁。</p>
+  </div></div>
+</div>
+<div class="principle"><span class="principle-label">原理注</span>为什么大促里"细节"比"战略"更容易翻车？因为战役的时间精度是"小时级"的，任何一个小疏漏（会议室没订到、值班职责没写清、特批没人回复）都会在峰值期被放大成事故。PMO 在大促里的价值，恰恰是把这些"没人愿意管的琐碎"提前钉死——<strong>指挥部管方向，PMO 管接缝，接缝才是漏风的地方。</strong></div>
+
+<h2><span class="sec-num">14.4</span>战时节奏：T-30 到 T+1 每天干什么</h2>
+<p>战役的节奏感极强，越临近越密集。一个典型的 30 天战时节奏：</p>
+<div class="table-wrap">
+<table>
+  <tr><th>阶段</th><th>核心动作</th><th>PMO 重点</th></tr>
+  <tr><td><strong>T-30 ~ T-21</strong></td><td>锁定作战目标与范围；拉全量依赖清单</td><td>出第一版版本火车图和风险热力图；确认每个战斗单元的负责人</td></tr>
+  <tr><td><strong>T-20 ~ T-11</strong></td><td>各系统开发与内测；关键接口联调</td><td>每日战报（红黄绿）；盯跨单元依赖；双周一次全体战前会</td></tr>
+  <tr><td><strong>T-10 ~ T-4</strong></td><td><strong>代码冻结、全链路压测、故障演练</strong></td><td>组织红蓝对抗与混沌演练；验证降级预案真的能切；冻结后变更一律上升到总指挥</td></tr>
+  <tr><td><strong>T-3 ~ T-1</strong></td><td>封板、值班就位、弹药（库存/优惠券/客服话术）到位</td><td>发布"作战手册"（值班表 + 开关清单 + 升级路径）；最后一次全员点兵</td></tr>
+  <tr><td><strong>T 日</strong></td><td>开卖、盯大屏、随时处置</td><td>坐镇作战室，按预案发令；只处理异常，不临时改计划</td></tr>
+  <tr><td><strong>T+1 ~ T+7</strong></td><td>复盘、资产沉淀、恢复常规</td><td>当天快复盘（数据 + 事故）；一周内出正式复盘与改进清单</td></tr>
+</table>
+</div>
+<div class="callout tip">
+  <div class="callout-title">实战建议：冻结日之后，只允许"减法"</div>
+  <p>代码冻结（T-10 左右）是战役最重要的纪律线。冻结之后，<strong>唯一允许的变更是"砍功能、关开关"，不再接受"加功能、改逻辑"</strong>。因为冻结期每加一个变更，就等于在临战时抽掉一块地基。这条规则必须由总指挥公开宣布，PMO 负责执行——没有高层背书的冻结，形同虚设。</p>
+</div>
+
+<h2><span class="sec-num">14.5</span>战前推演：红蓝对抗与降级预案</h2>
+<p>战役最贵的教训，几乎都来自"没想到"。战前推演就是花小钱买"想到"：</p>
+<ul>
+  <li><strong>全链路压测：</strong>按预计峰值的 1.5-2 倍打流量，重点看瓶颈在哪个环节（往往是某个不起眼的中间件或第三方接口）。</li>
+  <li><strong>故障演练（混沌工程）：</strong>人为注入故障——杀掉一个节点、切断某个依赖、制造缓存击穿，看系统能否自动降级、团队能否按预案响应。</li>
+  <li><strong>红蓝对抗：</strong>蓝军正常保障，红军专门"使坏"找漏洞——模拟羊毛党、模拟恶意刷单、模拟依赖方宕机。让最懂系统的人来攻击自己的系统。</li>
+  <li><strong>降级预案"真演练"：</strong>每个开关都要真的切一次，确认切换后系统可用、数据可对账、用户体验可控。<strong>没演练过的预案，等于没有预案。</strong></li>
+</ul>
+<div class="callout case">
+  <div class="callout-title">真实案例：一次演练救了一个大促</div>
+  <p class="case-line"><span class="cp cp-bg">背景</span>某电商平台在 T-7 的故障演练中，故意切断了营销系统与交易系统的连接，模拟"营销系统宕机"。</p>
+  <p class="case-line"><span class="cp cp-d">决策</span>演练意外发现：降级预案默认"交易侧丢弃营销打标、按原价成交"，但大促期间商品全部是"定金+尾款"的预售模式，按原价成交会导致尾款金额算错——这是一个从未被考虑到的链路。PMO 立刻拉交易和营销当晚修复降级逻辑，并在 T-5 重新演练验证。</p>
+  <p class="case-line"><span class="cp cp-r">结果</span>大促当天营销系统真的出现了一次短时抖动，降级开关秒级切换，交易平稳，用户无感。</p>
+  <p class="case-line"><span class="cp cp-l">启示</span>如果没在 T-7 演练，这个 bug 保证会在 T 日峰值时引爆，而且是在最贵的那几个小时。<strong>演练的全部价值，就是把"必然发生的灾难"提前到"还来得及修的时候"发生。</strong></p>
+</div>
+
+<h2><span class="sec-num">14.6</span>T 日作战室：怎么稳住那 24 小时</h2>
+<p>大促当天，指挥部的运转原则只有一条：<strong>按预案执行，不临场发明。</strong></p>
+<div class="table-wrap">
+<table>
+  <tr><th>机制</th><th>怎么做</th><th>作用</th></tr>
+  <tr><td><strong>作战大屏</strong></td><td>核心指标（订单、支付成功率、库存、客诉）实时上屏，红黄绿一眼可判</td><td>让所有人看同一个事实，避免"我觉得还行"</td></tr>
+  <tr><td><strong>问题分级</strong></td><td>P0（资损/全站不可用）立即上报总指挥；P1（局部异常）单元自行处置并同步；P2（监控项波动）登记不外报</td><td>避免小问题淹没大问题，也避免大惊小怪</td></tr>
+  <tr><td><strong>决策授权</strong></td><td>提前明确：什么级别的问题谁有权当场拍板（如"支付成功率低于 X% 即由值班负责人直接切备用通道"）</td><td>战时没有时间层层请示，授权必须在开战前给出去</td></tr>
+  <tr><td><strong>单一信息源</strong></td><td>只认作战室和大屏这一个口径，禁止各团队在小群私自发布"最新情况"</td><td>防止信息打架，指挥失灵</td></tr>
+  <tr><td><strong>止损优先</strong></td><td>任何异常先止损（限流/降级/熔断），再查原因</td><td>战时"恢复"永远排在"弄清楚"前面</td></tr>
+</table>
+</div>
+<div class="principle"><span class="principle-label">原理注</span>为什么战时必须"授权前置、预案先行"？因为峰值时每一分钟都在烧钱，而"层层请示"的沟通成本在高压下会指数上升。平时可以慢慢开会商量，战时只能"照着剧本演"。<strong>战役的胜负，八成在开战前的准备里就决定了，当天只是执行。</strong></div>
+
+<h2><span class="sec-num">14.7</span>战后：复盘、资产、恢复</h2>
+<ul>
+  <li><strong>当天快复盘（T 日当晚或 T+1 上午）：</strong>趁记忆新鲜，只过三件事——目标达成多少、出了哪些事、哪些预案用上了/失效了。别拖。</li>
+  <li><strong>正式复盘（T+7 内）：</strong>走完整的 5 Whys（见第 8 章），重点不是打分，而是找出"下次能少踩的坑"。所有改进落成行动项，进统一跟踪。</li>
+  <li><strong>资产沉淀：</strong>压测脚本、演练用例、降级开关清单、作战手册模板——这些是明年战役的起点，一定要归档复用，别每年从零开始。</li>
+  <li><strong>资源恢复：</strong>释放临时抽调的人力、关掉临时扩容的机器、团队轮休。战役透支的团队，需要"战后补给"，否则下个战役没人愿意上。</li>
+</ul>
+<div class="callout warn">
+  <div class="callout-title">常见误区</div>
+  <ul>
+    <li><strong>误区一：把战役当普通项目按周推进。</strong>战役是日级、甚至小时级的节奏，用周会驱动等于开着自行车去参加 F1。</li>
+    <li><strong>误区二：指挥部开成第二个汇报会。</strong>如果指挥部每天只是听各单元念 PPT，它就毫无价值。指挥部要产出的是<strong>决策和协同动作</strong>，不是"情况汇总"。</li>
+    <li><strong>误区三：当天临时改计划、临时加功能。</strong>战时最大的杀手是"临场发挥"。稳住的关键恰恰是"严格执行已经验证过的东西"。</li>
+  </ul>
+</div>
+
+<h2><span class="sec-num">14.8</span>新手常见问题</h2>
+<div class="qa">
+  <div class="q">我们公司规模不大，也要搞这么重的指挥部吗？</div>
+  <div class="a">按战役规模伸缩。核心不是"搭多大的班子"，而是三个要素必须齐：一个能拍板的人、一张所有人都认的作战地图（版本火车图 + 风险图 + 开关清单）、一条提前定好的升级与授权规则。几十人的战役，这三样可以浓缩到一个群里跑；但没有这三样，多大的公司都会翻车。</div>
+  <div class="q">业务方总在冻结后又提"这个改动很小，就一下"，怎么顶住？</div>
+  <div class="a">用规则和代价说话，别用人情硬扛：① 冻结规则由总指挥公开宣布，PMO 只是执行者，天然有挡箭牌；② 任何冻结后变更必须书面说明"改什么、影响哪些系统、谁验证、谁承担风险"并上升总指挥；③ 把"冻结后变更次数"记进复盘账本。让"破例"有成本、有记录，随口的小改动自然减少。</div>
+  <div class="q">大促当天我很紧张，怕出问题但我又没有决策权，能做什么？</div>
+  <div class="a">你的核心价值是"让信息准确、及时地到达有权决策的人"。具体三件事：盯大屏发现异常第一时间在作战室报出（准确、带数据）；确保每个问题都有明确的人在跟（不掉球）；记录时间线（事后复盘最宝贵的原始素材）。决策权不在你手上没关系——<strong>让决策者永远不缺信息、不误判，就是参谋长的价值。</strong></div>
+</div>
+
+<div class="actions">
+  <div class="actions-title">本章行动清单</div>
+  <ul>
+    <li>接到战役任务第一件事：确认组织阵型 + 向集团/上级要里程碑节点，倒排出需求截止日。</li>
+    <li>战前检查三张表：版本火车图、风险热力图、值班与开关清单，缺哪张补哪张。</li>
+    <li>所有降级预案在 T-7 前真演练一次，没演练过的预案等于没有。</li>
+    <li>开战前把'冻结后只做减法'的纪律让总指挥公开宣布。</li>
+  </ul>
+</div>
+
+<div class="chapter-summary">
+  <h2>本章要点</h2>
+  <ul>
+    <li>战役不是大号项目：日期不可谈、全公司协同、失败代价是全年营收——PMO 要半个参谋部。</li>
+    <li>指挥部 = 一个能拍板的总指挥 + 参谋长（PMO）+ 各战斗单元；配三张表：版本火车图、风险热力图、值班与开关清单。</li>
+    <li>战时节奏日级推进，T-10 冻结后只许做减法；冻结纪律必须由总指挥背书。</li>
+    <li>战前推演（压测/混沌/红蓝对抗/真演练降级）把"必然发生的灾难"提前到"还来得及修的时候"。</li>
+    <li>T 日铁律：按预案执行、授权前置、单一信息源、止损优先。胜负八成在开战前就定了。</li>
+  </ul>
+</div>
+
+<nav class="pager" id="pager"></nav>
+</div>
+<footer class="site-footer">PMO 工作手册 · 用通俗的语言，讲专业的项目管理</footer>
+</main>
+</div>
+
+<script src="assets/chapters.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/edit.js"></script>
+</body>
+</html>

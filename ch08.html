@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>try{if(localStorage.getItem("pmo_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 8 章 项目复盘与结项管理 · PMO 工作手册</title>
+<meta name="description" content="复盘是组织从经验中学习的唯一正式机制，但它也是最容易做歪的一件事——不是开成批斗会，就是走成走过场。这一章讲怎么开出真正产生改变的复盘，以及怎么体面地给项目画上句号。">
+<meta name="author" content="天迟同学">
+<meta property="og:type" content="article">
+<meta property="og:title" content="第 8 章 项目复盘与结项管理 · PMO 工作手册">
+<meta property="og:description" content="复盘是组织从经验中学习的唯一正式机制，但它也是最容易做歪的一件事——不是开成批斗会，就是走成走过场。这一章讲怎么开出真正产生改变的复盘，以及怎么体面地给项目画上句号。">
+<meta property="og:site_name" content="PMO 工作手册">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="ch08">
+<button class="menu-toggle" id="menu-toggle">☰</button>
+<div class="sidebar-mask" id="sidebar-mask"></div>
+
+<div class="layout">
+<aside class="sidebar" id="site-nav"></aside>
+<main class="main">
+<div class="content">
+
+<header class="chapter-head">
+  <div class="chapter-no">CHAPTER 08 · 实战篇</div>
+  <h1>项目复盘与结项管理</h1>
+  <p class="chapter-intro">复盘是组织从经验中学习的唯一正式机制，但它也是最容易做歪的一件事——不是开成批斗会，就是走成走过场。这一章讲怎么开出真正产生改变的复盘，以及怎么体面地给项目画上句号。</p>
+</header>
+
+<h2><span class="sec-num">8.1</span>复盘为什么常常流于形式</h2>
+<p>复盘失败通常有两种死法，方向相反，结局相同：</p>
+<ul>
+  <li><strong>死法一：批斗会。</strong>会议从“分析原因”滑向“追究责任”，于是每个人的本能都是自保——掩盖信息、推卸责任、互相攻击。开过一次批斗会式的复盘，之后所有复盘你都只能听到场面话。</li>
+  <li><strong>死法二：走过场。</strong>“大家辛苦了，问题也有一些，下次注意”——半小时和气收场，没有事实、没有根因、没有行动项。开了等于没开，还浪费了一次集体记忆的窗口期。</li>
+</ul>
+<p>两种死法的共同根源是搞错了复盘的目的。<strong>复盘的目的既不是定罪，也不是安抚，而是让同样的错误不再发生、让成功的做法可以复制。</strong></p>
+<div class="principle"><span class="principle-label">原理注</span>为什么“对事不对人”不是心软，而是技术需要？因为根因往往藏在当事人“当时为什么这么判断”的细节里。一旦会议变成追责，人的第一反应是自保，那些最有价值的信息——他当时看到了什么、忽略了什么——就再也问不出来了。<strong>你要的是信息，而恐惧是信息的天敌。</strong></div>
+<div class="quote">复盘审判的是“系统和流程”，不是“某个人”。人会离开，系统会留下。</div>
+
+<h2><span class="sec-num">8.2</span>复盘的正确姿势：三条铁律</h2>
+<ul>
+  <li><strong>铁律一：对事不对人。</strong>开场明确宣布规则：“我们默认每个人在当时的信息和条件下都做出了合理决定。今天找的是系统性原因。”这句话（业内称为“最高指导原则”）能显著降低防御心理。</li>
+  <li><strong>铁律二：基于事实时间线。</strong>复盘前由 PMO 整理一份客观的事件时间线（几号发生了什么、谁在什么时候知道的），会上先对齐事实再讨论原因。没有共同事实的复盘，只会吵成罗生门。</li>
+  <li><strong>铁律三：用 5 Whys 追到系统层。</strong>连问五个为什么，直到答案落在流程、机制或工具上，而不是停在“某人疏忽”。例如：上线出故障 → 为什么？配置漏改 → 为什么？手工配置无检查 → 为什么？没有发布检查清单 → 根因：发布流程缺少配置核对环节。改流程，比骂人有用一万倍。</li>
+</ul>
+<div class="callout case">
+  <div class="callout-title">真实案例：同一个故障，两种复盘</div>
+  <p class="case-line"><span class="cp cp-bg">背景</span>某支付公司发生资损故障，直接原因是工程师改错了一个费率配置。第一次复盘开成了批斗会：当事工程师做深刻检讨，扣绩效，全员“提高警惕”。三个月后，另一位工程师在同一个配置系统上犯了几乎一样的错。</p>
+  <p class="case-line"><span class="cp cp-d">决策</span>第二次复盘换了打法：PMO 主持，先过客观时间线，再逐个 5 Whys——为什么改错？界面上两个费率字段命名高度相似；为什么没人发现？配置变更不需要第二人复核；为什么敢直接生产变更？测试环境费率数据和生产不同步，测了也白测。最终产出三个行动项：字段重命名、配置变更强制双人复核、测试环境数据定期同步。</p>
+  <p class="case-line"><span class="cp cp-r">结果</span>此后两年，同类故障为零。</p>
+  <p class="case-line"><span class="cp cp-l">启示</span>第一次复盘产出了恐惧，第二次复盘产出了护栏。<strong>恐惧会随时间消退，护栏不会。</strong>复盘的价值，取决于你追问到的是“人”还是“系统”。</p>
+</div>
+
+<h2><span class="sec-num">8.3</span>复盘会的标准流程</h2>
+<div class="steps">
+  <div class="step"><div class="step-body">
+    <h4>会前准备（PMO 主导）</h4>
+    <p>整理事实时间线和关键数据（计划 vs 实际、变更记录、风险记录）；提前向核心成员做 3-5 个一对一访谈，摸清敏感点和真实观点；材料提前发给参会人。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>回顾目标（10 分钟）</h4>
+    <p>当初立项定的目标和成功标准是什么？原样读出来——很多项目做着做着连目标都漂移了，这一步常有惊人发现。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>对比结果（15 分钟）</h4>
+    <p>目标达成了多少？用数据说话：上线日期偏差、范围完成度、质量指标、业务指标。好的坏的都摆出来，不粉饰也不夸大。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>分析原因（40 分钟，重头戏）</h4>
+    <p>挑 3-5 个最关键的偏差（好的和坏的都要），逐个用 5 Whys 挖根因。控场要点：有人开始指责时拉回事实（“我们回到时间线，那天实际发生了什么？”）。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>输出行动项（15 分钟）</h4>
+    <p>每条根因对应一个可执行的改进：做什么、谁负责、什么时候完成、怎么验证生效。行动项宁少勿多——3 条做到位的改进，胜过 15 条没人管的清单。</p>
+  </div></div>
+</div>
+<div class="callout tool">
+  <div class="callout-title">工具卡：复盘报告模板</div>
+  <ul>
+    <li><strong>项目基本信息：</strong>目标、周期、投入、核心成员。</li>
+    <li><strong>结果对比：</strong>目标 vs 实际（进度/范围/质量/业务指标四个维度的表格）。</li>
+    <li><strong>关键事件时间线：</strong>客观记述，不带评价。</li>
+    <li><strong>做得好的（Keep）：</strong>3-5 条，附原因分析——成功也要知道为什么成功。</li>
+    <li><strong>待改进的（Problem）：</strong>3-5 条，每条附 5 Whys 根因。</li>
+    <li><strong>行动项（Try）：</strong>改进动作 + 负责人 + 期限 + 验证方式。</li>
+    <li><strong>可复用资产：</strong>本项目沉淀的模板、代码、经验文档链接。</li>
+  </ul>
+</div>
+
+<h2><span class="sec-num">8.4</span>行动项闭环：没有跟踪的复盘等于白开</h2>
+<p>复盘最大的浪费不是会开得不好，而是会开得很好、行动项没人管。三个保障机制：</p>
+<ul>
+  <li><strong>进统一跟踪清单：</strong>所有复盘行动项进同一张表，PMO 每月过一遍状态，到期未完成的在月报中点名。</li>
+  <li><strong>流程类改进立即落地：</strong>凡是“修改流程/模板/检查清单”类的行动项，两周内完成修订并公告——这类改进成本最低、杠杆最大。</li>
+  <li><strong>验证生效：</strong>行动项完成不等于问题解决。下一个同类项目启动时，核对改进是否真的被执行、是否有效。闭环的终点是“行为改变”，不是“任务打勾”。</li>
+</ul>
+
+<h2><span class="sec-num">8.5</span>结项管理：给项目一个体面的句号</h2>
+<p>很多项目没有“结束”，只有“不了了之”——上线后团队默默散了，文档散落各处，资源还挂在名下。规范的结项包含四件事：</p>
+<div class="table-wrap">
+<table>
+  <tr><th>动作</th><th>内容</th><th>容易被忽略的点</th></tr>
+  <tr><td><strong>验收确认</strong></td><td>对照立项时的成功标准逐项验收，发起人签字确认</td><td>标准当初没写清的，这时候会扯皮——呼应第 3 章：章程要写成功标准</td></tr>
+  <tr><td><strong>交接运维</strong></td><td>明确上线后的运营/维护归属，交接文档和值班安排</td><td>没有交接的项目，半年后出问题找不到人</td></tr>
+  <tr><td><strong>资源释放</strong></td><td>正式释放项目占用的人力，更新人力地图</td><td>不走正式释放，人会被“幽灵项目”占用在账面上</td></tr>
+  <tr><td><strong>归档与表彰</strong></td><td>文档归档知识库；该庆祝的庆祝，该感谢的公开感谢</td><td>仪式感影响的是团队对“下一个项目”的热情</td></tr>
+</table>
+</div>
+
+<h2><span class="sec-num">8.6</span>经验沉淀：让知识库有人看</h2>
+<p>多数公司的项目知识库是“只写不读”的坟场。让沉淀真正起作用，关键是改变沉淀的形态：</p>
+<ul>
+  <li><strong>把经验变成检查清单，而不是文章。</strong>没人会在新项目启动时读十篇复盘报告，但所有人都愿意用一份《上线前检查清单》。每次复盘的根因，都问一句：能不能变成某个清单里的一行？</li>
+  <li><strong>把知识挂在流程节点上。</strong>立项时自动带出《立项常见坑》、发布前自动弹出检查清单——知识要在被需要的时刻出现，而不是躺在目录里等人检索。</li>
+  <li><strong>定期清理。</strong>过时的文档比没有文档更有害。每半年归档一次不再适用的内容。</li>
+</ul>
+<div class="callout tip">
+  <div class="callout-title">实战建议：成功的项目更要复盘</div>
+  <p>大家习惯只复盘失败项目，但成功项目的复盘价值更高：失败的原因五花八门，成功的模式却可以复制。而且复盘成功项目没有追责压力，大家畅所欲言，是建立复盘文化的最佳切入点。新手 PMO 推复盘机制，建议从一个刚打了胜仗的团队开始。</p>
+</div>
+<div class="callout warn">
+  <div class="callout-title">常见误区</div>
+  <ul>
+    <li><strong>误区一：复盘等到项目全部结束才做。</strong>战线长的项目，记忆早就模糊了。重大里程碑后就可以做阶段性小复盘，趁热打铁。</li>
+    <li><strong>误区二：行动项全是“加强”“提高”“重视”。</strong>“加强沟通”不是行动项，“双周增加一次跨团队对齐会，由 A 负责组织”才是。不可验证的行动项一律打回重写。</li>
+    <li><strong>误区三：复盘报告写给领导看。</strong>为了汇报好看而淡化问题、美化数据，复盘就失去了全部意义。复盘报告的第一读者是未来做同类项目的人。</li>
+  </ul>
+</div>
+
+<h2><span class="sec-num">8.7</span>新手常见问题</h2>
+<div class="qa">
+  <div class="q">复盘会上大家都不说真话，场面话居多，怎么破？</div>
+  <div class="a">三个动作：会前一对一访谈（私下大家敢说，你把观点匿名汇总带到会上）；从数据和时间线切入而不是让人自由发言（事实摆出来，装糊涂的空间就小了）；领导的问题由你来点（PMO 相对中立，点出“这个决策当时信息不足”比团队成员说安全得多）。前两三次复盘的真话浓度，决定了这个机制的生死。</div>
+  <div class="q">项目延期了，老板就是要在复盘会上问责，我拦不住怎么办？</div>
+  <div class="a">把问责和复盘拆成两个场合：建议老板“责任评定走绩效流程单独做，复盘会专注挖根因——两件事混在一起，根因就挖不到了”。多数老板能接受这个逻辑。如果实在拆不开，至少把会议顺序设计成先挖根因后谈责任，根因挖透了，责任的讨论反而会更公允。</div>
+  <div class="q">行动项定了一堆，下个项目一忙就没人管了，怎么办？</div>
+  <div class="a">先砍数量：每次复盘只保留 3 条以内、两个月内能完成的行动项。然后挂钩机制：行动项进 PMO 的月度跟踪清单，完成情况进相关负责人的月报。最后抓杠杆：优先做“改流程/改模板/改清单”类的行动项——改一次，之后所有项目自动受益，不依赖任何人的记性。</div>
+</div>
+
+<div class="mainline">
+  <div class="ml-badge">主线案例 · 会员成长体系 2.0 · ⑤复盘/⑥</div>
+<p><strong>第 ⑤ 站 · 复盘。</strong>项目最终延期 6 天上线（主因就是那个中台接口），上线 60 天复购 +3.8pp，低于 5pp 的目标。复盘会怎么开？</p>
+<p><strong>PMO 的动作：</strong>先读立项章程里的原始目标（很多人已经忘了），再摆数据：进度 -6 天、范围守住、质量 1 个 P2、业务指标未达。然后 5 Whys 挖两个关键偏差：复购未达标 → 权益力度不够 → 预算封顶过低 → 财务介入太晚 → <strong>根因：虽然立项拉了财务列席，但没有给财务"确认权益预算"的硬性动作项</strong>。产出 3 条行动项，其中一条直接改了立项模板：干系人清单升级为"干系人-动作-时限"三列。恐惧会消退，护栏不会。</p>
+</div>
+
+<div class="actions">
+  <div class="actions-title">本章行动清单</div>
+  <ul>
+    <li>把下一次复盘的议程改成：读目标 → 对数据 → 时间线 → 5 Whys → 3 条行动项。</li>
+    <li>检查上次复盘的行动项：有几条真的落地了？没落地的，补上负责人和期限。</li>
+    <li>挑一个成功项目做复盘，提炼出一个可复制的模式。</li>
+  </ul>
+</div>
+
+<div class="chapter-summary">
+  <h2>本章要点</h2>
+  <ul>
+    <li>复盘两种死法：批斗会（没人说真话）和走过场（什么都没改变）；目的是改系统，不是定罪。</li>
+    <li>三条铁律：对事不对人、基于事实时间线、5 Whys 追到流程和机制层。</li>
+    <li>行动项宁少勿多，必须可验证、有 Owner、有期限，进统一清单月度跟踪。</li>
+    <li>结项四件事：验收确认、交接运维、资源释放、归档表彰——别让项目不了了之。</li>
+    <li>经验沉淀的最佳形态是检查清单，挂在流程节点上；成功项目更值得复盘。</li>
+  </ul>
+</div>
+
+<nav class="pager" id="pager"></nav>
+</div>
+<footer class="site-footer">PMO 工作手册 · 用通俗的语言，讲专业的项目管理</footer>
+</main>
+</div>
+
+<script src="assets/chapters.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/edit.js"></script>
+</body>
+</html>

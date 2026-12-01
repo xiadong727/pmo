@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>try{if(localStorage.getItem("pmo_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 7 章 资源与优先级管理 · PMO 工作手册</title>
+<meta name="description" content="“人不够”是所有公司的常态，“都很急”是所有业务方的口头禅。资源管理的本质不是变出更多的人，而是让有限的人做最值得做的事——并让所有人服气这个排序。">
+<meta name="author" content="天迟同学">
+<meta property="og:type" content="article">
+<meta property="og:title" content="第 7 章 资源与优先级管理 · PMO 工作手册">
+<meta property="og:description" content="“人不够”是所有公司的常态，“都很急”是所有业务方的口头禅。资源管理的本质不是变出更多的人，而是让有限的人做最值得做的事——并让所有人服气这个排序。">
+<meta property="og:site_name" content="PMO 工作手册">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="ch07">
+<button class="menu-toggle" id="menu-toggle">☰</button>
+<div class="sidebar-mask" id="sidebar-mask"></div>
+
+<div class="layout">
+<aside class="sidebar" id="site-nav"></aside>
+<main class="main">
+<div class="content">
+
+<header class="chapter-head">
+  <div class="chapter-no">CHAPTER 07 · 实战篇</div>
+  <h1>资源与优先级管理</h1>
+  <p class="chapter-intro">“人不够”是所有公司的常态，“都很急”是所有业务方的口头禅。资源管理的本质不是变出更多的人，而是让有限的人做最值得做的事——并让所有人服气这个排序。</p>
+</header>
+
+<h2><span class="sec-num">7.1</span>资源冲突的本质：需求无限，资源有限</h2>
+<p>先接受三个残酷的事实：</p>
+<ul>
+  <li><strong>需求永远大于资源。</strong>这不是管理失败，是商业常态。所有需求都能满足的公司，说明业务已经没有想象力了。</li>
+  <li><strong>每个业务方都真诚地认为自己最急。</strong>他们没有撒谎——从各自的局部看，确实都急。问题是没有人站在全局看。</li>
+  <li><strong>没有规则时，资源流向嗓门最大、关系最硬的人。</strong>这是组织里最隐蔽的不公平，它惩罚老实人，奖励会哭的孩子，长期会劣化整个组织的行为模式。</li>
+</ul>
+<div class="quote">优先级管理的真正产出，不是一张排序表，而是一套让大家“输得服气”的规则。</div>
+<div class="principle"><span class="principle-label">原理注</span>为什么“谁嗓门大谁赢”会伤害组织？因为它在奖励一种行为模式：把精力花在施压和哭穷上，而不是把事做好。老实本分的团队反而拿不到资源，久而久之要么学会喊冤、要么心灰意冷离开。<strong>没有规则的资源分配，是一场持续的逆向淘汰。</strong>规则的意义，就是让“抢占”失去价值、让“讲理”成为唯一有效的语言。</div>
+
+<h2><span class="sec-num">7.2</span>先盘家底：人力地图</h2>
+<p>裁决资源冲突之前，先回答一个基础问题：我们到底有多少资源，现在都在干什么？很多公司连这个都说不清。PMO 要维护一张<strong>人力地图</strong>：</p>
+<div class="table-wrap">
+<table>
+  <tr><th>团队</th><th>总人力</th><th>固定占用（运维/线上支持）</th><th>项目占用</th><th>可调配余量</th><th>关键技能瓶颈</th></tr>
+  <tr><td>交易后端</td><td>12 人</td><td>3 人</td><td>8 人（A项目5、B项目3）</td><td>1 人</td><td>资深架构仅 1 人</td></tr>
+  <tr><td>客户端</td><td>8 人</td><td>2 人</td><td>5 人</td><td>1 人</td><td>iOS 音视频无人</td></tr>
+  <tr><td>测试</td><td>6 人</td><td>1 人</td><td>5 人</td><td>0 人</td><td>自动化能力不足</td></tr>
+</table>
+</div>
+<p>三个要点：粒度到“人”不到“小时”（别搞填工时的形式主义）；每月更新一次；特别标注<strong>瓶颈技能</strong>——资源冲突十有八九卡在少数几个关键角色身上，而不是总人数。</p>
+
+<h2><span class="sec-num">7.3</span>优先级评估：从吵架到打分</h2>
+<p>“谁更急”吵不出结果，要换成“按什么规则排”。一个可落地的打分框架：</p>
+<div class="callout tool">
+  <div class="callout-title">工具卡：优先级打分卡（四维模型）</div>
+  <div class="table-wrap">
+  <table>
+    <tr><th>维度</th><th>权重（可调）</th><th>打分问题（1-5 分）</th></tr>
+    <tr><td><strong>业务价值</strong></td><td>35%</td><td>对收入/用户/成本的影响有多大？有没有量化依据？</td></tr>
+    <tr><td><strong>时间紧迫</strong></td><td>25%</td><td>延后的代价是什么？有没有硬性窗口（监管、大促、合约）？</td></tr>
+    <tr><td><strong>投入成本</strong></td><td>20%</td><td>需要多少人月？是否占用瓶颈资源？（成本越低分越高）</td></tr>
+    <tr><td><strong>战略匹配</strong></td><td>20%</td><td>和公司年度战略方向的关联度有多强？</td></tr>
+  </table>
+  </div>
+  <p>进阶可用 <strong>WSJF（加权最短作业优先）</strong>：优先级 = 延迟成本 ÷ 工作量——价值高且活儿小的先做。但对多数团队，上面的四维打分卡已经够用。<strong>打分的意义不是数学精确，而是把争论从“我觉得”变成“按维度摆证据”。</strong></p>
+</div>
+<div class="callout tip">
+  <div class="callout-title">实战建议：警惕“全是 P0”</div>
+  <p>如果需求清单里 80% 都标着 P0，说明优先级体系已经失效。解法是强制排序：不允许并列，所有需求排成一列，第 1 和第 2 必须分出先后。“都重要”等于“都不重要”。</p>
+</div>
+
+<h2><span class="sec-num">7.4</span>裁决机制：优先级评审会怎么开</h2>
+<p>打分卡是工具，裁决要靠机制。一个运转良好的优先级评审机制长这样：</p>
+<div class="steps">
+  <div class="step"><div class="step-body">
+    <h4>固定节奏，公开进行</h4>
+    <p>每月（资源紧张期每双周）一次优先级评审会，各业务方、资源方负责人参加，PMO 主持。私下勾兑出来的优先级没有公信力。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>材料先行，按卡打分</h4>
+    <p>需求方会前按打分卡提交依据，PMO 预审并标出存疑项（“这个收入预估的依据是什么？”）。会上只讨论有争议的分项。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>明确谁拍板</h4>
+    <p>打分接近时必须有人拍板——通常是资源归属的上一级负责人（如 CTO 或业务线 GM）。PMO 的角色是把信息摆齐、把选项列清，<strong>不要替老板拍板，但要逼着老板拍板</strong>。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>结果公示，排期可查</h4>
+    <p>裁决结果和理由公开发布，被排后的需求给出预计启动时间。输了但知道为什么输、什么时候轮到自己，大多数人是能接受的。</p>
+  </div></div>
+</div>
+
+<h2><span class="sec-num">7.5</span>插队管理：紧急需求的专用通道</h2>
+<p>再好的排序也挡不住真正的紧急事件（线上故障、监管急令、重大商机）。与其让插队破坏规则，不如给插队本身立规则：</p>
+<ul>
+  <li><strong>定义什么算“紧急”：</strong>白纸黑字写清标准（如线上资损、合规 deadline、CEO 级战略机会），不符合标准的一律走正常排序。</li>
+  <li><strong>插队要有代价：</strong>申请方必须回答“插入后挤掉谁、延期多少”，并由能承担这个代价的负责人签字。让插队的代价由插队方承担并可见，无理插队自然减少。</li>
+  <li><strong>事后记账：</strong>每季度统计各业务方的插队次数和真实紧急率。“喊急”被证伪太多次的部门，下次的“急”就要打折扣——这个数据本身就是对狼来了行为的制约。</li>
+</ul>
+<div class="callout case">
+  <div class="callout-title">真实案例：大促前的资源争夺战</div>
+  <p class="case-line"><span class="cp cp-bg">背景</span>某电商平台大促前六周，五个业务线同时抢中台交易团队的资源：营销玩法、价格系统改造、新支付通道、履约优化、数据报表。交易团队满打满算只能承接三件。过去惯例是五个业务 VP 轮番打电话施压，谁电话多谁赢。</p>
+  <p class="case-line"><span class="cp cp-d">决策</span>这一年 PMO 换了打法：组织一次两小时的大促资源评审会，五个需求方按统一模板陈述（预期 GMV 影响、依据、最晚上线时间、所需人日），中台给出总容量，按打分排序。前三名进排期；第四名（数据报表）协商出降级方案（人工跑数顶一个月）；第五名（新支付通道）移到大促后。全程 CEO 列席，当场确认。</p>
+  <p class="case-line"><span class="cp cp-r">结果</span>资源冲突在半天内落定，没有一通施压电话，全员接受排序。</p>
+  <p class="case-line"><span class="cp cp-l">启示</span>会后营销 VP 说了句实话：“我的需求被排第三，比去年排第一还踏实——因为我知道前两名凭什么在我前面。”<strong>透明的规则，比有利的结果更能让人服气。</strong></p>
+</div>
+
+<h2><span class="sec-num">7.6</span>说“不”的技巧：拒绝但不结仇</h2>
+<p>PMO 经常要代表规则对业务方说“不”。几个让“不”字好出口的技巧：</p>
+<ul>
+  <li><strong>永远不说“你的需求不重要”，</strong>而说“在当前的资源和排序规则下，它排在第 N 位，预计 X 月启动”。否定的是排序位次，不是需求价值。</li>
+  <li><strong>给替代选项：</strong>“全量方案排不上，但如果缩减到核心场景，工作量减半，也许能挤进这个迭代，你要不要考虑？”</li>
+  <li><strong>指一条活路：</strong>“如果你能拿到 GM 的特批把它定为战略项目，我立刻重排。”把升级通道指给对方，他就不会把怨气撒在你身上。</li>
+  <li><strong>借规则说话：</strong>“这是评审会定的排序，我没有权限私自调整——但我可以帮你在下次评审会上申诉。”规则是 PMO 最好的挡箭牌，这正是要先建规则的原因。</li>
+</ul>
+<div class="callout warn">
+  <div class="callout-title">常见误区</div>
+  <ul>
+    <li><strong>误区一：PMO 自己当裁判拍板。</strong>没有对应授权却替老板决定谁先谁后，赢的人觉得理所当然，输的人恨你一辈子。把裁决权交给有权力背书的人，PMO 做好规则和信息。</li>
+    <li><strong>误区二：资源利用率追求 100%。</strong>人人都排满的团队没有任何弹性，一个意外就全盘连锁延期。健康的利用率是 80-85%，留白不是浪费，是鲁棒性。</li>
+    <li><strong>误区三：只排新需求，不盘存量项目。</strong>资源真正的大头往往锁在半死不活的存量项目里。每季度盘一次：该砍的僵尸项目砍掉，比争论新需求排序更能释放资源。</li>
+  </ul>
+</div>
+
+<h2><span class="sec-num">7.7</span>新手常见问题</h2>
+<div class="qa">
+  <div class="q">业务方绕过评审会直接找老板特批，规则形同虚设怎么办？</div>
+  <div class="a">别和老板对抗，把特批纳入规则：设一个“高管特批通道”，特批项照样要登记、要公示“挤掉了谁”。几次之后老板自己会收敛——因为每次特批的代价都被摆在明面上，他也要向被挤掉的业务方交代。规则的目标不是消灭特权，而是让特权有成本、有记录。</div>
+  <div class="q">两个需求打分几乎一样，怎么排？</div>
+  <div class="a">分数接近时别迷信小数点，交给两个辅助判断：哪个的“延迟成本”更刚性（错过窗口就作废的优先）；哪个占用瓶颈资源更少（不占稀缺技能的优先，让瓶颈留给真正需要的）。还定不了就让拍板人凭业务判断选，并记录理由——打分卡是辅助决策，不是代替决策。</div>
+  <div class="q">我们团队资源盘点每次都做不准，总有“隐藏工作量”怎么办？</div>
+  <div class="a">隐藏工作量主要来自三块：线上支持和临时咨询（通常占研发 15-25%）、会议与评审、技术债和环境问题。做法是在人力地图里给每个团队设一个“固定税”比例（找团队负责人一起定），项目可用人力 = 总人力 ×（1 − 固定税）。宁可保守一点，被“意外富余”惊喜，好过被“凭空蒸发”打脸。</div>
+</div>
+
+<div class="actions">
+  <div class="actions-title">本章行动清单</div>
+  <ul>
+    <li>把你团队的在途需求全部可视化到一张看板，让业务方看见'盘子里不只有他的菜'。</li>
+    <li>推动建立双周排期会：需求准入（方案已评审）+ 统一打分 + 当场出排序。</li>
+    <li>下次被插队，用选择题回应：'可以做，替换 A 还是排 A 后面？您定。'</li>
+  </ul>
+</div>
+
+<div class="chapter-summary">
+  <h2>本章要点</h2>
+  <ul>
+    <li>资源冲突的本质是需求无限、资源有限；没有规则时，资源流向嗓门最大的人。</li>
+    <li>先盘家底：人力地图要标出固定占用、可调余量和瓶颈技能——冲突多半卡在瓶颈角色上。</li>
+    <li>优先级打分卡（价值/紧迫/成本/战略）把“我觉得”变成“摆证据”；强制排序，拒绝“全是 P0”。</li>
+    <li>裁决靠机制：固定节奏、公开评审、明确拍板人、结果公示——透明的规则比有利的结果更让人服气。</li>
+    <li>插队要有通道、有代价、有记账；说“不”时否定位次不否定价值，给替代选项和升级通道。</li>
+  </ul>
+</div>
+
+<nav class="pager" id="pager"></nav>
+</div>
+<footer class="site-footer">PMO 工作手册 · 用通俗的语言，讲专业的项目管理</footer>
+</main>
+</div>
+
+<script src="assets/chapters.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/edit.js"></script>
+</body>
+</html>

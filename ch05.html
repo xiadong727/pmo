@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>try{if(localStorage.getItem("pmo_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 5 章 过程管控：进度、风险与问题 · PMO 工作手册</title>
+<meta name="description" content="项目失控很少是突然的，几乎都有两周以上的前兆——只是没人看见，或者看见了没人说。这一章讲 PMO 过程管理的三板斧：进度怎么盯才真实，风险怎么挖才提前，问题怎么升才不得罪人。">
+<meta name="author" content="天迟同学">
+<meta property="og:type" content="article">
+<meta property="og:title" content="第 5 章 过程管控：进度、风险与问题 · PMO 工作手册">
+<meta property="og:description" content="项目失控很少是突然的，几乎都有两周以上的前兆——只是没人看见，或者看见了没人说。这一章讲 PMO 过程管理的三板斧：进度怎么盯才真实，风险怎么挖才提前，问题怎么升才不得罪人。">
+<meta property="og:site_name" content="PMO 工作手册">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="ch05">
+<button class="menu-toggle" id="menu-toggle">☰</button>
+<div class="sidebar-mask" id="sidebar-mask"></div>
+
+<div class="layout">
+<aside class="sidebar" id="site-nav"></aside>
+<main class="main">
+<div class="content">
+
+<header class="chapter-head">
+  <div class="chapter-no">CHAPTER 05 · 实战篇</div>
+  <h1>过程管控：进度、风险与问题</h1>
+  <p class="chapter-intro">项目失控很少是突然的，几乎都有两周以上的前兆——只是没人看见，或者看见了没人说。这一章讲 PMO 过程管理的三板斧：进度怎么盯才真实，风险怎么挖才提前，问题怎么升才不得罪人。</p>
+</header>
+
+<h2><span class="sec-num">5.1</span>红黄绿灯：状态怎么定才客观</h2>
+<p>几乎所有项目看板都用红黄绿灯，但多数公司的灯是“情绪灯”——项目经理心情好就绿，怕挨骂也绿。要让灯有意义，必须给出<strong>客观的判灯标准</strong>：</p>
+<div class="table-wrap">
+<table>
+  <tr><th>状态</th><th>判定标准（可自行调整阈值）</th><th>要求动作</th></tr>
+  <tr><td>🟢 绿</td><td>里程碑偏差 ≤ 3 天，无高风险项，资源到位</td><td>正常推进，无需额外关注</td></tr>
+  <tr><td>🟡 黄</td><td>里程碑预计偏差 3-10 天，或存在 1 个以上高风险项，或关键资源有缺口</td><td>必须附恢复计划：谁、做什么、何时回绿</td></tr>
+  <tr><td>🔴 红</td><td>里程碑偏差 > 10 天，或目标/交付日期不保，或重大阻塞无解</td><td>48 小时内召开专项会，升级到发起人层面决策</td></tr>
+</table>
+</div>
+<p>两条配套规则让灯更真实：<strong>黄灯不追责，瞒报才追责</strong>——让报黄的成本低于瞒报的成本；<strong>红灯自动触发升级</strong>——变红不是项目经理的耻辱，而是获取管理层支援的合法通道。文化上做到这两点，灯才会讲真话。</p>
+<div class="principle"><span class="principle-label">原理注</span>为什么“报黄不追责”这么关键？因为人天生会回避让自己显得失败的信息。如果一个黄灯换来的是一顿质问，那下一个人就会本能地把它涂绿——<strong>你激励什么，就会得到什么</strong>。要让看板说真话，先得让“说实话”这件事在组织里是安全的、甚至是被鼓励的。这是机制设计，不是道德要求。</div>
+
+<h2><span class="sec-num">5.2</span>怎么识别真实进度：别信“快了”</h2>
+<p>“进展到 80% 了”是项目管理中最大的谎言——剩下的 20% 通常要花掉 80% 的时间。识别真实进度，靠三招：</p>
+<ul>
+  <li><strong>看交付物，不看百分比。</strong>“设计稿评审过了吗？给我链接”“接口文档出了吗？”“测试用例评审了几条？”完成的标准是可验证的交付物，不是口头比例。</li>
+  <li><strong>用二值法：只有 0% 和 100%。</strong>任务要么完成要么没完成，不接受“差不多了”。这就是 WBS 要拆到 2-5 人日的原因——粒度够细，二值法才可行。</li>
+  <li><strong>盯“开始”比盯“结束”更早发现问题。</strong>联调计划周一开始，周一当天就问“开始了吗”，而不是等计划结束日再问“完成了吗”。延迟开始是延迟完成的最早信号。</li>
+</ul>
+<div class="quote">口头汇报描述的是愿望，交付物证明的才是进度。</div>
+
+<h2><span class="sec-num">5.3</span>风险管理四步：识别、评估、应对、跟踪</h2>
+<p>先分清两个词：<strong>还没发生、可能发生的叫风险；已经发生、正在造成影响的叫问题。</strong>风险管理的全部意义，就是趁事情还是“风险”时便宜地处理它，而不是等它变成“问题”时昂贵地抢救它。</p>
+<div class="steps">
+  <div class="step"><div class="step-body">
+    <h4>识别：把担心说出口</h4>
+    <p>固定渠道三种：周会上固定问一句“这周大家最担心什么”；里程碑前做一次风险扫描；重大依赖和变更自动进入风险清单。诀窍是降低说出口的门槛——“担心”不需要证据，疑点就值得记录。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>评估：概率 × 影响</h4>
+    <p>每个风险打两个分：发生概率（高/中/低）和影响程度（高/中/低），组成九宫格。双高的立刻处理，双低的记录即可。评估的目的是排序——资源有限，先拆最危险的雷。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>应对：四种策略选其一</h4>
+    <p><strong>规避</strong>（改方案绕开它）、<strong>减轻</strong>（降低概率或影响，如提前做技术验证）、<strong>转移</strong>（让更有能力的一方承担，如外采）、<strong>接受</strong>（备好预案，发生再说）。每个中高风险必须有应对人和应对动作，没有 Owner 的应对策略等于没有。</p>
+  </div></div>
+  <div class="step"><div class="step-body">
+    <h4>跟踪：每周过一遍</h4>
+    <p>风险清单是活的：每周例会花 5 分钟过一遍——新增了什么、哪些升级了、哪些可以关闭。只记录不跟踪的风险登记册，是全公司最整齐的摆设。</p>
+  </div></div>
+</div>
+<div class="callout tool">
+  <div class="callout-title">工具卡：风险登记册（Risk Register）字段模板</div>
+  <ul>
+    <li><strong>编号 / 提出日期 / 提出人</strong></li>
+    <li><strong>风险描述：</strong>用“由于…可能导致…造成…影响”的句式，逼着把因果说清。</li>
+    <li><strong>概率 / 影响 / 风险等级：</strong>高中低三档即可，别搞十分制精确打分的假精确。</li>
+    <li><strong>应对策略：</strong>规避 / 减轻 / 转移 / 接受，以及具体动作。</li>
+    <li><strong>负责人 / 目标完成时间</strong></li>
+    <li><strong>状态：</strong>观察中 / 处理中 / 已关闭 / 已变成问题。</li>
+  </ul>
+  <p>十个字段够用了。登记册的生命力在于每周更新，不在于字段齐全。</p>
+</div>
+
+<h2><span class="sec-num">5.4</span>问题升级：什么时候上升、怎么上升不得罪人</h2>
+<p>很多项目死于“不好意思上升”。团队层面解决不了的问题拖着不升级，等爆雷时管理层第一句话一定是：“为什么现在才告诉我？”</p>
+<h3>什么时候该升级</h3>
+<ul>
+  <li>问题超出项目组的决策权限（如需要跨部门调资源、改承诺日期）；</li>
+  <li>同一问题在项目组层面推了两次仍无进展；</li>
+  <li>问题影响里程碑且 48 小时内看不到解决路径。</li>
+</ul>
+<h3>怎么升级不得罪人</h3>
+<p>升级最怕被当成“告状”。三个姿势化解：</p>
+<ul>
+  <li><strong>先通气再升级：</strong>升级前告诉对方“这事卡了 X 天影响里程碑了，我按规则要上升到两边老板对齐，材料会发你确认”。规则在先，对事不对人。</li>
+  <li><strong>升级的是“事”不是“人”：</strong>升级材料里只写事实（卡点、影响、已尝试的办法、需要的决策），不写评价（“XX 团队不配合”这种话一个字都不要有）。</li>
+  <li><strong>给选项不给情绪：</strong>升到决策层的材料永远带 2-3 个解决选项和建议。领导要做的是选择题，不是情绪垃圾桶。</li>
+</ul>
+<div class="callout tool">
+  <div class="callout-title">工具卡：四段式升级模板（让老板 30 秒抓住重点）</div>
+  <p>升级材料无论口头还是书面，都按这四段写，老板最烦的是听你絮絮叨叨讲细节却不知道要他干什么：</p>
+  <ul>
+    <li><strong>现状：</strong>发生了什么（一句话）。</li>
+    <li><strong>影响：</strong>不解决会造成什么——要<strong>具体、可量化</strong>（"影响月底大版本上线，本季度营收目标缺口约 X"）。</li>
+    <li><strong>方案：</strong>我们讨论过 A、B 两种，建议 A，因为……（附各自代价）。</li>
+    <li><strong>求助：</strong>需要您决策什么、协调哪个人/哪份资源。</li>
+  </ul>
+  <p>这四段式的精髓：让高层一眼看懂"要不要动手、动哪只手"，而不是陷入对细节的盘问和指责。</p>
+</div>
+<p>比"升级"更进阶的，是<strong>预警</strong>——不等问题发生，就为高危风险定义清晰的"触发条件"，一旦满足就自动启动应对。比如："如果核心开发 A 本月底前提出离职（触发条件），立即启动 B 角接手（应对动作）。"这样就把"被动响应"变成了"条件反射"。</p>
+<div class="callout tip">
+  <div class="callout-title">实战建议：把升级机制写进启动会</div>
+  <p>启动会上就宣布规则：“跨团队问题 48 小时无解自动上升，这是机制不是告状。”事先约定的规则，执行时就没有人情包袱。这是第 3 章启动会五件事中“沟通机制”最值钱的一条。</p>
+</div>
+
+<h2><span class="sec-num">5.5</span>延期的早期信号：爆雷前两周能看到什么</h2>
+<p>延期几乎总有前兆。PMO 要训练自己对这些信号的嗅觉：</p>
+<div class="table-wrap">
+<table>
+  <tr><th>信号</th><th>背后往往是</th><th>核实动作</th></tr>
+  <tr><td>任务“开始时间”接连推迟</td><td>前序工作没完成或人被抽走</td><td>问具体任务的当前状态和阻塞</td></tr>
+  <tr><td>汇报从具体变模糊（“推进中”“问题不大”）</td><td>有坏消息没想好怎么说</td><td>当面一对一问细节</td></tr>
+  <tr><td>关键成员频繁被借调或请假</td><td>资源承诺正在失效</td><td>找资源方负责人确认投入</td></tr>
+  <tr><td>需求变更突然增多</td><td>方向摇摆，前面的活可能白干</td><td>和业务方对齐范围冻结</td></tr>
+  <tr><td>会议上争论变多或突然鸦雀无声</td><td>方案有分歧或团队已躺平</td><td>会后私下和 2-3 人聊真实想法</td></tr>
+  <tr><td>测试进入时间一再压缩</td><td>开发延期在挤占下游</td><td>核对剩余工作量 vs 剩余时间</td></tr>
+</table>
+</div>
+<div class="callout case">
+  <div class="callout-title">真实案例：一直绿灯，最后突然红灯</div>
+  <p class="case-line"><span class="cp cp-bg">背景</span>某在线教育公司的秋季版本项目，连续八周汇报绿灯，上线前十天突然变红：核心功能联调不通，最终延期三周，错过开学季推广窗口。</p>
+  <p class="case-line"><span class="cp cp-d">决策</span>PMO 复盘时倒查，发现信号其实早就出现了：第 4 周，联调开始时间推迟 5 天，周报却写“整体可控”；第 5 周起，“已完成”的描述从具体功能名变成了模糊的“持续推进开发中”；第 6 周，核心后端被借调去救另一个项目 40% 时间，没人同步给项目经理。三个信号全出现过，但没有机制捕捉它们。</p>
+  <p class="case-line"><span class="cp cp-r">结果</span>PMO 推动整改：① 判灯标准客观化，里程碑偏差超 3 天强制变黄；② 周报必须列“本周完成的具体交付物”；③ 核心成员投入变化必须当天同步项目群。第二年同类项目再没出现“突死”。</p>
+  <p class="case-line"><span class="cp cp-l">启示</span><strong>项目不是突然死的，是信号一直被当成噪音。</strong>PMO 的过程管理，本质上就是一套“把噪音变成警报”的机制。</p>
+</div>
+
+<div class="callout warn">
+  <div class="callout-title">常见误区</div>
+  <ul>
+    <li><strong>误区一：把风险管理做成填表仪式。</strong>登记册填得满满当当，但没有 Owner、没有跟踪，风险照样一个个变成事故。</li>
+    <li><strong>误区二：报忧挨骂的文化下指望灯是真的。</strong>谁报黄谁挨批，下次全员绿灯。要修的是文化，不是看板。</li>
+    <li><strong>误区三：PMO 自己扮演救火队长。</strong>发现问题就自己下场解决，短期有效，长期让责任人形成依赖，问题越养越多。PMO 的职责是让问题被看见、被认领，不是替所有人兜底。</li>
+  </ul>
+</div>
+
+<h2><span class="sec-num">5.6</span>新手常见问题</h2>
+<div class="qa">
+  <div class="q">项目经理总说“问题不大我能搞定”，结果最后搞不定，我该信几分？</div>
+  <div class="a">信任但验证。嘴上可以给足面子，动作上看交付物：让他给出“搞定”的具体标志和日期（“周三联调通过”），到期核实。两次说到做到，信任度上调；两次放空炮，这个项目就要提高检查频率了。记住你核实的是事实，不是人品。</div>
+  <div class="q">风险提前说了没人理，最后真发生了反而怪 PMO 没盯住，怎么办？</div>
+  <div class="a">风险预警必须留痕且送达决策人：高风险项写进周报的显著位置、在例会上口头确认过、@到能拍板的人。如果三步都做了还是没人行动，发生后的复盘要点不是“谁的锅”，而是“预警到决策的链路为什么断了”——用这次教训去修机制，下次你的预警就有分量了。</div>
+  <div class="q">黄灯项目太多，管理层看麻木了怎么办？</div>
+  <div class="a">黄灯泛滥通常因为变黄没有成本也没有动作。加一条规则：黄灯必须附恢复计划（谁、做什么、哪天回绿），到期没回绿自动升红。灯和动作挂钩后，大家对变黄就会认真起来，看板也就重新有了信息量。</div>
+</div>
+
+<div class="mainline">
+  <div class="ml-badge">主线案例 · 会员成长体系 2.0 · ③过程管控/⑥</div>
+<p><strong>第 ③ 站 · 过程管控。</strong>第 6 周，接口联调推迟 5 天，项目经理周报想写"整体可控"。</p>
+<p><strong>PMO 的动作：</strong>按判灯规则，里程碑偏差超 3 天强制变黄——黄灯打出，同时启动四段式升级：现状（中台接口延期 5 天）、影响（若 6/15 仍未交付，7/18 上线不保）、方案（A 等接口 / B 先用手工脱敏数据跑通流程）、求助（请 CTO 和中台负责人确认交付日）。CTO 当天协调，中台把该接口提为 P0。<strong>黄灯不是事故，瞒报才是</strong>——这次主动变黄，反而让项目组在管理层挣了信用。</p>
+</div>
+
+<div class="actions">
+  <div class="actions-title">本章行动清单</div>
+  <ul>
+    <li>给项目定客观判灯标准（如里程碑偏差>3 天强制黄灯），写进项目群公告。</li>
+    <li>把周报里的'推进中'全部替换成具体交付物名称。</li>
+    <li>建一份风险登记册（第 13 章模板③），本周五第一次过一遍。</li>
+  </ul>
+</div>
+
+<div class="chapter-summary">
+  <h2>本章要点</h2>
+  <ul>
+    <li>红黄绿灯要有客观判定标准和配套文化：黄灯不追责、瞒报才追责、红灯自动升级。</li>
+    <li>真实进度看交付物不看百分比，任务只有 0% 和 100%，盯“开始”比盯“结束”早发现问题。</li>
+    <li>风险四步：识别（把担心说出口）→ 评估（概率×影响排序）→ 应对（规避/减轻/转移/接受+Owner）→ 跟踪（每周过一遍）。</li>
+    <li>升级不是告状：先通气、只写事实、给选项——并在启动会就把升级规则约定好。</li>
+    <li>延期有前兆：开始时间推迟、汇报变模糊、人被借走、变更增多——项目不是突然死的，是信号被当成噪音。</li>
+  </ul>
+</div>
+
+<nav class="pager" id="pager"></nav>
+</div>
+<footer class="site-footer">PMO 工作手册 · 用通俗的语言，讲专业的项目管理</footer>
+</main>
+</div>
+
+<script src="assets/chapters.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/edit.js"></script>
+</body>
+</html>
