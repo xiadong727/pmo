@@ -22,6 +22,7 @@ const chaptersMeta = [
   { id: "ch12", part: null },
   { id: "ch13", part: "第五篇 · 战役篇" },
   { id: "ch14", part: null },
+  { id: "ch15", part: "第六篇 · 未来篇" },
 ];
 
 const css = fs.readFileSync(path.join(ROOT, "assets/style.css"), "utf8");
